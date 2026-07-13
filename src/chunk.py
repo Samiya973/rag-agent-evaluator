@@ -27,6 +27,25 @@ MAX_WORDS = 180   # kept under all-MiniLM-L6-v2's ~256 token limit
 OVERLAP_WORDS = 40
 MIN_HEADERS_FOR_SECTION_MODE = 3
 
+EXCLUDED_SECTIONS = {
+    "references", "acknowledgments", "acknowledgements",
+    "orcid", "disclosure statement", "data availability statement",
+    "article history", "supplementary material", "conflict of interest",
+    "funding",
+}
+
+
+def is_excluded_section(section_title: str) -> bool:
+    """
+    Check if a section should be dropped (citations/metadata, not content).
+    Strips markdown bold/italic markers and leading numbering (e.g. '6. ')
+    before comparing, since headers come through as '**6. Conclusion**' or
+    '**_2.1. Study area_**'.
+    """
+    cleaned = re.sub(r"[\*_]", "", section_title)          # strip ** and _
+    cleaned = re.sub(r"^\d+(\.\d+)*\.?\s*", "", cleaned)     # strip "6. " / "2.1. "
+    cleaned = cleaned.strip().lower()
+    return cleaned in EXCLUDED_SECTIONS
 
 def load_manifest() -> dict:
     """filename -> category, so every chunk carries its category."""
@@ -98,6 +117,8 @@ def chunk_all_papers():
             section_mode_count += 1
 
         for section_title, section_text in sections:
+            if is_excluded_section(section_title):
+                continue
             sub_chunks = sliding_window_chunk(section_text)
             for i, chunk_text in enumerate(sub_chunks):
                 all_chunks.append({
