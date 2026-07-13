@@ -1,0 +1,8 @@
+venv/
+.env
+data/papers/
+data/processed/
+__pycache__/
+*.pyc
+.vscode/
+.DS_Store
