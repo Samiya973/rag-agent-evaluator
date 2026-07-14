@@ -22,7 +22,7 @@ PROCESSED_DIR = Path("data/processed")
 MANIFEST_PATH = Path("data/processed/manifest.csv")
 OUTPUT_PATH = Path("data/processed/chunks.json")
 
-MAX_WORDS = 180   # kept under all-MiniLM-L6-v2's ~256 token limit
+MAX_WORDS = 140   # kept under all-MiniLM-L6-v2's ~256 token limit
                   # (words are an approximation for tokens — see flag below)
 OVERLAP_WORDS = 40
 MIN_HEADERS_FOR_SECTION_MODE = 3
@@ -116,13 +116,13 @@ def chunk_all_papers():
         else:
             section_mode_count += 1
 
-        for section_title, section_text in sections:
+        for section_idx, (section_title, section_text) in enumerate(sections):
             if is_excluded_section(section_title):
                 continue
             sub_chunks = sliding_window_chunk(section_text)
             for i, chunk_text in enumerate(sub_chunks):
                 all_chunks.append({
-                    "chunk_id": f"{md_path.stem}__{section_title[:30]}__{i}",
+                    "chunk_id": f"{md_path.stem}__s{section_idx}__c{i}",
                     "source_file": md_path.name,
                     "category": category,
                     "section": section_title,
