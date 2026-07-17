@@ -1,0 +1,392 @@
+[
+  {
+    "id": "eval_001",
+    "category": "Avalanche/Environmental Sensing",
+    "question_type": "single_paper",
+    "question": "What is the F1 score of the FSVM model with YCbCr colour space?",
+    "reference_answer": "0.87",
+    "evidence": "F1 score of 0.87",
+    "expected_source_files": [
+      "1)Avalanche debris detection DGRE.md"
+    ],
+    "verified": true
+  },
+  {
+    "id": "eval_002",
+    "category": "Avalanche/Environmental Sensing",
+    "question_type": "single_paper",
+    "question": "What is the overall accuracy of the FSVM model with YCbCr colour space?",
+    "reference_answer": "0.88",
+    "evidence": "accuracy of 0.88",
+    "expected_source_files": [
+      "1)Avalanche debris detection DGRE.md"
+    ],
+    "verified": true
+  },
+  {
+    "id": "eval_003",
+    "category": "Avalanche/Environmental Sensing",
+    "question_type": "single_paper",
+    "question": "What F1 score did the models achieve per image in the classification task?",
+    "reference_answer": "94.4%",
+    "evidence": "F1 scores of 94.4%",
+    "expected_source_files": [
+      "1-s2.0-S0165232X24000600-main.md"
+    ],
+    "verified": true
+  },
+  {
+    "id": "eval_004",
+    "category": "Avalanche/Environmental Sensing",
+    "question_type": "single_paper",
+    "question": "What F1 score did the models achieve per avalanche region in the segmentation task?",
+    "reference_answer": "65.4%",
+    "evidence": "65.4% per avalanche",
+    "expected_source_files": [
+      "1-s2.0-S0165232X24000600-main.md"
+    ],
+    "verified": true
+  },
+  {
+    "id": "eval_005",
+    "category": "Avalanche/Environmental Sensing",
+    "question_type": "single_paper",
+    "question": "What type of images were used to train the model for avalanche segmentation?",
+    "reference_answer": "Single-band images",
+    "evidence": "singleband images",
+    "expected_source_files": [
+      "2)Avalanche mapping using Deep learing(1999).md"
+    ],
+    "verified": true
+  },
+  {
+    "id": "eval_006",
+    "category": "Avalanche/Environmental Sensing",
+    "question_type": "single_paper",
+    "question": "In what year were the historical aerial images used in the study taken?",
+    "reference_answer": "1999",
+    "evidence": "1999",
+    "expected_source_files": [
+      "2)Avalanche mapping using Deep learing(1999).md"
+    ],
+    "verified": true
+  },
+  {
+    "id": "eval_007",
+    "category": "EEG Emotion Recognition",
+    "question_type": "single_paper",
+    "question": "How many participants watched and rated music videos in the experiment?",
+    "reference_answer": "32 participants",
+    "evidence": "32 participants",
+    "expected_source_files": [
+      "28_koelstra_ieeetac12.md"
+    ],
+    "verified": true
+  },
+  {
+    "id": "eval_008",
+    "category": "EEG Emotion Recognition",
+    "question_type": "single_paper",
+    "question": "How many music videos did each participant watch and rate?",
+    "reference_answer": "40 music videos",
+    "evidence": "40 music videos",
+    "expected_source_files": [
+      "28_koelstra_ieeetac12.md"
+    ],
+    "verified": true
+  },
+  {
+    "id": "eval_009",
+    "category": "EEG Emotion Recognition",
+    "question_type": "single_paper",
+    "question": "How many dimensions are used for EEG emotions classification?",
+    "reference_answer": "Four dimensions",
+    "evidence": "four dimensions",
+    "expected_source_files": [
+      "applsci-12-11255 (1).md"
+    ],
+    "verified": true
+  },
+  {
+    "id": "eval_010",
+    "category": "EEG Emotion Recognition",
+    "question_type": "single_paper",
+    "question": "What is the classification accuracy for low/high arousal?",
+    "reference_answer": "95.21%",
+    "evidence": "95.21%",
+    "expected_source_files": [
+      "brainsci-15-00886.md"
+    ],
+    "verified": true
+  },
+  {
+    "id": "eval_011",
+    "category": "EEG Emotion Recognition",
+    "question_type": "single_paper",
+    "question": "What is the classification accuracy for quaternary classification tasks?",
+    "reference_answer": "93.01%",
+    "evidence": "93.01%",
+    "expected_source_files": [
+      "brainsci-15-00886.md"
+    ],
+    "verified": true
+  },
+  {
+    "id": "eval_012",
+    "category": "Meta-Learning",
+    "question_type": "single_paper",
+    "question": "What type of learning does the proposed algorithm apply to?",
+    "reference_answer": "Variety of learning problems",
+    "evidence": "variety of",
+    "expected_source_files": [
+      "1703.03400v3.md"
+    ],
+    "verified": true
+  },
+  {
+    "id": "eval_013",
+    "category": "Meta-Learning",
+    "question_type": "single_paper",
+    "question": "How many fewshot image classification benchmarks does the approach lead to state-of-the-art performance on?",
+    "reference_answer": "Two",
+    "evidence": "two fewshot",
+    "expected_source_files": [
+      "1703.03400v3.md"
+    ],
+    "verified": true
+  },
+  {
+    "id": "eval_014",
+    "category": "Meta-Learning",
+    "question_type": "single_paper",
+    "question": "What is the main limitation of traditional deep learning models?",
+    "reference_answer": "They are prone to performance degradation with data shift",
+    "evidence": "rapid performance degradation",
+    "expected_source_files": [
+      "2601.09018v1.md"
+    ],
+    "verified": true
+  },
+  {
+    "id": "eval_015",
+    "category": "Meta-Learning",
+    "question_type": "single_paper",
+    "question": "What happens to meta-learning advantages as data availability and model capacity increase?",
+    "reference_answer": "Its advantages diminish",
+    "evidence": "its advantages diminish",
+    "expected_source_files": [
+      "2601.09018v1.md"
+    ],
+    "verified": true
+  },
+  {
+    "id": "eval_016",
+    "category": "Meta-Learning",
+    "question_type": "single_paper",
+    "question": "What BLEU score did the model achieve on the WMT 2014 English-to-German translation task?",
+    "reference_answer": "28.4",
+    "evidence": "28.4 BLEU",
+    "expected_source_files": [
+      "NIPS-2017-attention-is-all-you-need-Paper.md"
+    ],
+    "verified": true
+  },
+  {
+    "id": "eval_017",
+    "category": "Meta-Learning",
+    "question_type": "single_paper",
+    "question": "How many days did it take to train the model on eight GPUs for the WMT 2014 English-to-French task?",
+    "reference_answer": "3.5 days",
+    "evidence": "3.5 days",
+    "expected_source_files": [
+      "NIPS-2017-attention-is-all-you-need-Paper.md"
+    ],
+    "verified": true
+  },
+  {
+    "id": "eval_018",
+    "category": "Predictive Maintenance/RUL",
+    "question_type": "single_paper",
+    "question": "What type of layers are used to capture salient patterns?",
+    "reference_answer": "Convolution and pooling layers",
+    "evidence": "convolution and pooling",
+    "expected_source_files": [
+      "dasfaa2016-014-final-v1.md"
+    ],
+    "verified": true
+  },
+  {
+    "id": "eval_019",
+    "category": "Predictive Maintenance/RUL",
+    "question_type": "single_paper",
+    "question": "How many public data sets were used to evaluate the algorithm?",
+    "reference_answer": "Two",
+    "evidence": "two public data",
+    "expected_source_files": [
+      "dasfaa2016-014-final-v1.md"
+    ],
+    "verified": true
+  },
+  {
+    "id": "eval_020",
+    "category": "Predictive Maintenance/RUL",
+    "question_type": "single_paper",
+    "question": "What was the weighted F1 score achieved by the LSTM-GRU?",
+    "reference_answer": "0.94",
+    "evidence": "F1 of 0.94",
+    "expected_source_files": [
+      "TSP_CMC_73189.md"
+    ],
+    "verified": true
+  },
+  {
+    "id": "eval_021",
+    "category": "Predictive Maintenance/RUL",
+    "question_type": "single_paper",
+    "question": "How many engines were in the NASA CMAPSS dataset?",
+    "reference_answer": "260 engines",
+    "evidence": "260 engines",
+    "expected_source_files": [
+      "TSP_CMC_73189.md"
+    ],
+    "verified": true
+  },
+  {
+    "id": "eval_022",
+    "category": "EEG Emotion Recognition",
+    "question_type": "single_paper",
+    "question": "What accuracy did the MVGT-BiLSTM fused model achieve on the DEAP dataset, and how does it compare to the BiLSTM baseline?",
+    "reference_answer": "The MVGT-BiLSTM fused model achieved 93% accuracy, compared to an 82.35% baseline accuracy for BiLSTM alone.",
+    "evidence": "BiLSTM baseline accuracy of 82.35% and MVGT-BiLSTM fused accuracy of 93%",
+    "expected_source_files": [
+      "559_CR.md"
+    ],
+    "verified": true
+  },
+  {
+    "id": "eval_023",
+    "category": "EEG Emotion Recognition",
+    "question_type": "single_paper",
+    "question": "According to the SHAP analysis, which brain regions contributed most to valence prediction, and what theory does this align with?",
+    "reference_answer": "Frontal and parietal electrodes contributed most to valence prediction, aligning with the frontal asymmetry hypothesis.",
+    "evidence": "frontal and parietal lobes contributed most significantly to valence prediction, aligning with the frontal asymmetry hypothesis",
+    "expected_source_files": [
+      "559_CR.md"
+    ],
+    "verified": true
+  },
+  {
+    "id": "eval_024",
+    "category": "EEG Emotion Recognition",
+    "question_type": "single_paper",
+    "question": "Which brain regions were most important for arousal detection, and what does this correspond to physiologically?",
+    "reference_answer": "Occipital and central regions dominated arousal detection, consistent with sensory processing and physiological activation theories.",
+    "evidence": "occipital and central regions dominated arousal detection, consistent with sensory processing",
+    "expected_source_files": [
+      "559_CR.md"
+    ],
+    "verified": true
+  },
+  {
+    "id": "eval_025",
+    "category": "EEG Emotion Recognition",
+    "question_type": "single_paper",
+    "question": "Which EEG frequency bands' differential entropy features contributed most to valence discrimination in the SHAP heatmaps?",
+    "reference_answer": "Differential entropy features in the Alpha and Beta bands contributed most significantly to valence discrimination.",
+    "evidence": "differential entropy features in the Alpha and Beta bands contribute most significantly to valence discrimination",
+    "expected_source_files": [
+      "559_CR.md"
+    ],
+    "verified": true
+  },
+  {
+    "id": "eval_026",
+    "category": "EEG Emotion Recognition",
+    "question_type": "single_paper",
+    "question": "What optimizer and learning rate were used to train the model?",
+    "reference_answer": "Adam optimizer with a learning rate of 5x10^-4.",
+    "evidence": "Adam optimizer (learning rate 5 x 10 -4 )",
+    "expected_source_files": [
+      "559_CR.md"
+    ],
+    "verified": true
+  },
+  {
+    "id": "eval_027",
+    "category": "cross-category",
+    "question_type": "cross_paper",
+    "question": "How does the Ensemble MAML framework for robotic arm fault classification build on the original MAML algorithm's inner-loop/outer-loop optimization?",
+    "reference_answer": "It uses MAML's core inner-loop task-specific adaptation and outer-loop meta-parameter optimization as its foundation, but adds an ensemble of models combined via majority voting plus operational grouping via Latin hypercube sampling, to address MAML's known hyperparameter instability and limited generalization during meta-testing.",
+    "evidence": "ensemble mechanism is integrated with MAML to address the hyperparameter instability",
+    "expected_source_files": [
+      "1703.03400v3.md",
+      "sensors-25-01745.md"
+    ],
+    "verified": true
+  },
+  {
+    "id": "eval_028",
+    "category": "cross-category",
+    "question_type": "cross_paper",
+    "question": "What baseline meta-learning algorithms does the ensemble MAML paper compare against, and how do they relate to the original MAML approach?",
+    "reference_answer": "It compares against ANIL (a simplified MAML variant that freezes the feature extractor and only updates the classifier), Reptile (a first-order meta-learning algorithm that avoids second-order gradients), and ProtoNet (a metric-based approach) -- ANIL and Reptile are both direct variations of MAML's optimization-based strategy.",
+    "evidence": "ANIL is a simplified version of MAML where only the classifier is updated",
+    "expected_source_files": [
+      "1703.03400v3.md",
+      "sensors-25-01745.md"
+    ],
+    "verified": true
+  },
+  {
+    "id": "eval_029",
+    "category": "cross-category",
+    "question_type": "cross_paper",
+    "question": "What is the DEAP dataset, and how is it used in the MVGT-BiLSTM EEG emotion recognition paper?",
+    "reference_answer": "DEAP is a multimodal dataset of EEG and peripheral physiological signals from 32 participants who watched 40 one-minute music video excerpts, rating arousal, valence, and other affective states. The MVGT-BiLSTM paper uses DEAP as its evaluation benchmark, classifying valence and arousal from the EEG recordings.",
+    "evidence": "EEG and peripheral physiological signals of 32 participants were recorded as each watched 40 one-minute long excerpts of music videos",
+    "expected_source_files": [
+      "28_koelstra_ieeetac12.md",
+      "559_CR.md"
+    ],
+    "verified": true
+  },
+  {
+    "id": "eval_030",
+    "category": "cross-category",
+    "question_type": "cross_paper",
+    "question": "What EEG acquisition setup (electrode count and placement system) does the original DEAP paper describe, and does the MVGT-BiLSTM paper use the same setup?",
+    "reference_answer": "The original DEAP paper recorded EEG using 32 active electrodes placed according to the international 10-20 system. The MVGT-BiLSTM paper uses this same 32-channel, 10-20 montage setup as the basis for its preprocessing pipeline.",
+    "evidence": "32 active AgCl electrodes (placed according to the international 10-20 system)",
+    "expected_source_files": [
+      "28_koelstra_ieeetac12.md",
+      "559_CR.md"
+    ],
+    "verified": true
+  },
+  {
+    "id": "eval_031",
+    "category": "cross-category",
+    "question_type": "cross_paper",
+    "question": "Both the few-shot meta-learning RUL paper and the attention-based RUL paper evaluate on which benchmark dataset, and what does it represent?",
+    "reference_answer": "Both evaluate on the C-MAPSS (Commercial Modular Aero-Propulsion System Simulation) dataset from NASA, which simulates aircraft engine degradation using onboard sensor readings such as temperature, pressure, and speed to model remaining useful life.",
+    "evidence": "C-MAPSS dataset [40] is adopted for the evaluation of the proposed approach",
+    "expected_source_files": [
+      "RULAtt.md",
+      "s10845-022-01929-w.md"
+    ],
+    "verified": true
+  },
+  {
+    "id": "eval_032",
+    "category": "cross-category",
+    "question_type": "cross_paper",
+    "question": "How does the few-shot meta-learning approach to RUL estimation differ from the attention-based LSTM approach in how each handles limited training data?",
+    "reference_answer": "The few-shot meta-learning approach explicitly targets rapid adaptation from minimal task-specific samples by building pseudo-meta-RUL task sets via MAML. The attention-based approach instead uses a self-attention mechanism to reweight LSTM-learned features across time steps, assuming a standard amount of training data rather than targeting few-shot scenarios directly.",
+    "evidence": "seek suitable model parameter initialization that can rapidly adapt to the given test sample with few-shot training samples",
+    "expected_source_files": [
+      "s10845-022-01929-w.md",
+      "RULAtt.md"
+    ],
+    "verified": true
+  }
+]
