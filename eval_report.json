@@ -1,0 +1,1250 @@
+[
+  {
+    "id": "eval_001",
+    "category": "Avalanche/Environmental Sensing",
+    "question": "What is the F1 score of the FSVM model with YCbCr colour space?",
+    "expected_source_files": [
+      "1)Avalanche debris detection DGRE.md"
+    ],
+    "retrieved_source_files": [
+      "1)Avalanche debris detection DGRE.md",
+      "1)Avalanche debris detection DGRE.md",
+      "1)Avalanche debris detection DGRE.md",
+      "1)Avalanche debris detection DGRE.md",
+      "2603.22658v1.md"
+    ],
+    "retrieval_precision_at_k": 0.8,
+    "hit_at_k": true,
+    "agent_answer": "The F1 score of the FSVM model with YCbCr colour space is 0.80 (source: 1)Avalanche debris detection DGRE.md, section: **_4.1.2. YCbCr colour space_**).",
+    "agent_provider": "groq",
+    "reference_answer": "0.87",
+    "latency_seconds": 1.26,
+    "faithfulness": 0.0,
+    "correctness": 0.0,
+    "judge_reasoning": "The retrieved context states that the FSVM with sigmoid kernel has an F1 score of 0.80, but the overall F1 score for the general FSVM model is not provided as 0.87 (the reference answer) nor is a single 0.80 F1 score applicable to all FSVM variants, making the agent's answer unverified/incorrect based on the text.",
+    "judge_raw_preview": "",
+    "confidence": 1.0,
+    "citation_accuracy": 1.0,
+    "cited_sources": [
+      "1)Avalanche debris detection DGRE.md"
+    ],
+    "hallucinated_citations": []
+  },
+  {
+    "id": "eval_002",
+    "category": "Avalanche/Environmental Sensing",
+    "question": "What is the overall accuracy of the FSVM model with YCbCr colour space?",
+    "expected_source_files": [
+      "1)Avalanche debris detection DGRE.md"
+    ],
+    "retrieved_source_files": [
+      "1)Avalanche debris detection DGRE.md",
+      "1)Avalanche debris detection DGRE.md",
+      "1)Avalanche debris detection DGRE.md",
+      "1)Avalanche debris detection DGRE.md",
+      "1)Avalanche debris detection DGRE.md"
+    ],
+    "retrieval_precision_at_k": 1.0,
+    "hit_at_k": true,
+    "agent_answer": "The overall accuracy of the FSVM model with YCbCr colour space is not explicitly stated in the retrieved chunks. However, it is mentioned that FSVM<sup>linear</sup> in YCbCr performed better when compared to the RGB colour space, with an overall accuracy of 0.80 for FSVM<sup>sigmoid</sup> (source: 1)Avalanche debris detection DGRE.md, section: **_4.1.2. YCbCr colour space_**). Additionally, it is stated that the combination of YCbCr colour space and FSVM with RBF kernel is the best and most reliable approach for avalanche debris detection (source: 1)Avalanche debris detection DGRE.md, section: **6. Conclusion**). However, the exact overall accuracy of the FSVM model with YCbCr colour space is not provided.",
+    "agent_provider": "groq",
+    "reference_answer": "0.88",
+    "latency_seconds": 1.46,
+    "faithfulness": 0.5,
+    "correctness": 0.0,
+    "judge_reasoning": "The agent failed to identify the specific overall accuracy values mentioned in the text (such as 0.91 for FSVM poly and RBF, or 0.80 for sigmoid), thus missing the reference answer of 0.88.",
+    "judge_raw_preview": "",
+    "confidence": 0.5,
+    "citation_accuracy": 1.0,
+    "cited_sources": [
+      "1)Avalanche debris detection DGRE.md"
+    ],
+    "hallucinated_citations": []
+  },
+  {
+    "id": "eval_003",
+    "category": "Avalanche/Environmental Sensing",
+    "question": "What F1 score did the models achieve per image in the classification task?",
+    "expected_source_files": [
+      "1-s2.0-S0165232X24000600-main.md"
+    ],
+    "retrieved_source_files": [
+      "1-s2.0-S0165232X24000600-main.md",
+      "2603.22658v1.md",
+      "applsci-12-11255 (1).md",
+      "1)Avalanche debris detection DGRE.md",
+      "2603.22658v1.md"
+    ],
+    "retrieval_precision_at_k": 0.2,
+    "hit_at_k": true,
+    "agent_answer": "The F1 score achieved by the models per image in the classification task is 63.1\u00b111.6 for the original labels and 62.5\u00b111.0 for the single-label dataset (source: 1-s2.0-S0165232X24000600-main.md, section: **Table 6**). Additionally, the F1 score for the YOLOv3-SPP model trained on the original dataset labels is 65.4\u00b110.2, and for the single-label dataset, it is 64.2\u00b110.3 (source: 1-s2.0-S0165232X24000600-main.md, section: **Fig. 9**). However, the exact F1 score per image is not explicitly stated in the retrieved chunks, and more information would be needed to provide a confident answer.",
+    "agent_provider": "groq",
+    "reference_answer": "94.4%",
+    "latency_seconds": 1.44,
+    "faithfulness": 0.5,
+    "correctness": 0.0,
+    "judge_reasoning": "The agent hallucinates decimal values for the uncertainties and mixes up context details, failing to match the reference answer.",
+    "judge_raw_preview": "",
+    "confidence": 0.5,
+    "citation_accuracy": 1.0,
+    "cited_sources": [
+      "1-s2.0-S0165232X24000600-main.md"
+    ],
+    "hallucinated_citations": []
+  },
+  {
+    "id": "eval_004",
+    "category": "Avalanche/Environmental Sensing",
+    "question": "What F1 score did the models achieve per avalanche region in the segmentation task?",
+    "expected_source_files": [
+      "1-s2.0-S0165232X24000600-main.md"
+    ],
+    "retrieved_source_files": [
+      "1-s2.0-S0165232X24000600-main.md",
+      "1-s2.0-S0165232X24000600-main.md",
+      "1-s2.0-S0165232X24000600-main.md",
+      "2603.22658v1.md",
+      "2603.22658v1.md"
+    ],
+    "retrieval_precision_at_k": 0.6,
+    "hit_at_k": true,
+    "agent_answer": "The F1 score achieved by the models per avalanche region in the segmentation task is not explicitly stated in the retrieved chunks. However, it is mentioned that training models on data with a single AVALANCHE label and on data labelled by avalanche type increased the F1 scores for both the classification models and the segmentation models (source: 1-s2.0-S0165232X24000600-main.md, section: **Table 6**). Additionally, the chunks provide information on the metrics used to evaluate model performance, including the F1 score, and the results of the segmentation task, but do not provide a specific F1 score per avalanche region. Therefore, the answer to the question cannot be confidently determined from the retrieved chunks.",
+    "agent_provider": "groq",
+    "reference_answer": "65.4%",
+    "latency_seconds": 1.28,
+    "faithfulness": 1.0,
+    "correctness": 0.0,
+    "judge_reasoning": "The agent correctly notes that the retrieved context does not contain the specific F1 scores per avalanche region, but it fails to provide the reference answer's key facts since that information was missing from the text.",
+    "judge_raw_preview": "",
+    "confidence": 0.0,
+    "citation_accuracy": 1.0,
+    "cited_sources": [
+      "1-s2.0-S0165232X24000600-main.md"
+    ],
+    "hallucinated_citations": []
+  },
+  {
+    "id": "eval_005",
+    "category": "Avalanche/Environmental Sensing",
+    "question": "What type of images were used to train the model for avalanche segmentation?",
+    "expected_source_files": [
+      "2)Avalanche mapping using Deep learing(1999).md"
+    ],
+    "retrieved_source_files": [
+      "2)Avalanche mapping using Deep learing(1999).md",
+      "1-s2.0-S0165232X24000600-main.md",
+      "1-s2.0-S0165232X24000600-main.md",
+      "5_Avalanche Detection Sar Images Using Deep Learning.md",
+      "1-s2.0-S0165232X24000600-main.md"
+    ],
+    "retrieval_precision_at_k": 0.2,
+    "hit_at_k": true,
+    "agent_answer": "The type of images used to train the model for avalanche segmentation were RGB images where the red channel is an event image and the green and blue channel are reference images (source: 5_Avalanche Detection Sar Images Using Deep Learning.md, section: I. INTRODUCTION). Additionally, the model was trained on data with a single AVALANCHE label and on data labelled by avalanche type, which increased the F1 scores for both the classification models and the segmentation models (source: 1-s2.0-S0165232X24000600-main.md, section: **Table 6**). The input data used to train the model for avalanche segmentation presents several challenges, including heavy snowfalls that preceded the image acquisition, making it difficult to clearly identify certain avalanches in the data (source: 2)Avalanche mapping using Deep learing(1999).md, section: 4. DISCUSSION).",
+    "agent_provider": "groq",
+    "reference_answer": "Single-band images",
+    "latency_seconds": 1.66,
+    "faithfulness": 0.5,
+    "correctness": 0.0,
+    "judge_reasoning": "The agent mixes information from different unrelated studies in the context, incorrectly describing the input images based on a different paper about CNN classification rather than the avalanche segmentation model mentioned in the reference answer.",
+    "judge_raw_preview": "",
+    "confidence": 0.8,
+    "citation_accuracy": 1.0,
+    "cited_sources": [
+      "5_Avalanche Detection Sar Images Using Deep Learning.md",
+      "1-s2.0-S0165232X24000600-main.md",
+      "2)Avalanche mapping using Deep learing(1999).md"
+    ],
+    "hallucinated_citations": []
+  },
+  {
+    "id": "eval_006",
+    "category": "Avalanche/Environmental Sensing",
+    "question": "In what year were the historical aerial images used in the study taken?",
+    "expected_source_files": [
+      "2)Avalanche mapping using Deep learing(1999).md"
+    ],
+    "retrieved_source_files": [
+      "2)Avalanche mapping using Deep learing(1999).md",
+      "1-s2.0-S0165232X24000600-main.md",
+      "1-s2.0-S0165232X24000600-main.md",
+      "2)Avalanche mapping using Deep learing(1999).md",
+      "2)Avalanche mapping using Deep learing(1999).md"
+    ],
+    "retrieval_precision_at_k": 0.6,
+    "hit_at_k": true,
+    "agent_answer": "The historical aerial images used in the study were taken in 1999 (source: 2)Avalanche mapping using Deep learing(1999).md, section: _2.1.2 Aerial Images_).",
+    "agent_provider": "groq",
+    "reference_answer": "1999",
+    "latency_seconds": 1.43,
+    "faithfulness": 1.0,
+    "correctness": 1.0,
+    "judge_reasoning": "The agent correctly identifies the year 1999 as supported by the context, matching the reference answer.",
+    "judge_raw_preview": "",
+    "confidence": 1.0,
+    "citation_accuracy": 1.0,
+    "cited_sources": [
+      "2)Avalanche mapping using Deep learing(1999).md"
+    ],
+    "hallucinated_citations": []
+  },
+  {
+    "id": "eval_007",
+    "category": "EEG Emotion Recognition",
+    "question": "How many participants watched and rated music videos in the experiment?",
+    "expected_source_files": [
+      "28_koelstra_ieeetac12.md"
+    ],
+    "retrieved_source_files": [
+      "28_koelstra_ieeetac12.md",
+      "28_koelstra_ieeetac12.md",
+      "28_koelstra_ieeetac12.md",
+      "28_koelstra_ieeetac12.md",
+      "28_koelstra_ieeetac12.md"
+    ],
+    "retrieval_precision_at_k": 1.0,
+    "hit_at_k": true,
+    "agent_answer": "Thirty-two participants watched and rated music videos in the experiment (source: 28_koelstra_ieeetac12.md, section: 1 INTRODUCTION).",
+    "agent_provider": "groq",
+    "reference_answer": "32 participants",
+    "latency_seconds": 1.15,
+    "faithfulness": 1.0,
+    "correctness": 1.0,
+    "judge_reasoning": "The agent correctly states that 32 participants took part in the experiment, which is fully supported by the retrieved context and matches the reference answer.",
+    "judge_raw_preview": "",
+    "confidence": 1.0,
+    "citation_accuracy": 1.0,
+    "cited_sources": [
+      "28_koelstra_ieeetac12.md"
+    ],
+    "hallucinated_citations": []
+  },
+  {
+    "id": "eval_008",
+    "category": "EEG Emotion Recognition",
+    "question": "How many music videos did each participant watch and rate?",
+    "expected_source_files": [
+      "28_koelstra_ieeetac12.md"
+    ],
+    "retrieved_source_files": [
+      "28_koelstra_ieeetac12.md",
+      "28_koelstra_ieeetac12.md",
+      "28_koelstra_ieeetac12.md",
+      "28_koelstra_ieeetac12.md",
+      "Emotion_Recognition_based_on_EEG_using_LSTM_Recurr (2).md"
+    ],
+    "retrieval_precision_at_k": 0.8,
+    "hit_at_k": true,
+    "agent_answer": "Based on the retrieved chunks, it appears that each participant watched and rated a variable number of music videos, as they were able to end the rating at any time (source: 28_koelstra_ieeetac12.md, section: 2.3 Online Subjective Annotation). The order of the clips was randomized, but preference was given to the clips rated by the least number of participants, ensuring a similar number of ratings for each video (14-16 assessments per video were collected) (source: 28_koelstra_ieeetac12.md, section: 2.3 Online Subjective Annotation). However, the exact number of music videos watched and rated by each participant is not explicitly stated in the retrieved chunks.",
+    "agent_provider": "groq",
+    "reference_answer": "40 music videos",
+    "latency_seconds": 1.83,
+    "faithfulness": 1.0,
+    "correctness": 0.0,
+    "judge_reasoning": "The agent confuses the online subjective annotation phase (where participants watched as many videos as they wanted) with the actual experiment where 32 participants watched 40 selected music videos, thus missing the correct reference answer.",
+    "judge_raw_preview": "",
+    "confidence": 0.5,
+    "citation_accuracy": 1.0,
+    "cited_sources": [
+      "28_koelstra_ieeetac12.md"
+    ],
+    "hallucinated_citations": []
+  },
+  {
+    "id": "eval_009",
+    "category": "EEG Emotion Recognition",
+    "question": "How many dimensions are used for EEG emotions classification?",
+    "expected_source_files": [
+      "applsci-12-11255 (1).md"
+    ],
+    "retrieved_source_files": [
+      "fnins-1-1512799.md",
+      "fnins-1-1512799.md",
+      "fnins-1-1512799.md",
+      "mathematics-10-00582-v2 (2).md",
+      "fnins-1-1512799.md"
+    ],
+    "retrieval_precision_at_k": 0.0,
+    "hit_at_k": false,
+    "agent_answer": "The number of dimensions used for EEG emotions classification is typically three, which are valence, arousal, and dominance (source: fnins-1-1512799.md, section: 1 Introduction). These dimensions are used to classify emotions in the VAD (Valence, Arousal, Dominance) emotion dimensionality model (source: fnins-1-1512799.md, section: 1 Introduction). The features extracted from EEG signals for emotion classification include theta, slow alpha, alpha, beta, and gamma spectral power, as well as statistical features such as median, standard deviation, and kurtosis coefficient (source: Emotion_Recognition_based_on_EEG_using_LSTM_Recurr (2).md, section: I. INTRODUCTION).",
+    "agent_provider": "groq",
+    "reference_answer": "Four dimensions",
+    "latency_seconds": 1.54,
+    "faithfulness": 0.5,
+    "correctness": 0.0,
+    "judge_reasoning": "The agent answer incorrectly states that three dimensions are used based on the VAD model mentioned in the text, whereas the reference answer states four dimensions (as found in the DEAP dataset section of the text).",
+    "judge_raw_preview": "",
+    "confidence": 0.5,
+    "citation_accuracy": 0.5,
+    "cited_sources": [
+      "fnins-1-1512799.md",
+      "Emotion_Recognition_based_on_EEG_using_LSTM_Recurr (2).md"
+    ],
+    "hallucinated_citations": [
+      "Emotion_Recognition_based_on_EEG_using_LSTM_Recurr (2).md"
+    ]
+  },
+  {
+    "id": "eval_010",
+    "category": "EEG Emotion Recognition",
+    "question": "What is the classification accuracy for low/high arousal?",
+    "expected_source_files": [
+      "brainsci-15-00886.md"
+    ],
+    "retrieved_source_files": [
+      "applsci-12-11255 (1).md",
+      "brainsci-15-00886.md",
+      "mathematics-10-00582-v2 (2).md",
+      "brainsci-15-00886.md",
+      "fnins-1-1512799.md"
+    ],
+    "retrieval_precision_at_k": 0.4,
+    "hit_at_k": true,
+    "agent_answer": "The classification accuracy for low/high arousal is 94.93% (source: fnins-1-1512799.md, section: 3.2 Experimental results) and 95.21% (source: brainsci-15-00886.md, section: _3.3. Performance Comparison with Existing Models_).",
+    "agent_provider": "groq",
+    "reference_answer": "95.21%",
+    "latency_seconds": 1.22,
+    "faithfulness": 1.0,
+    "correctness": 1.0,
+    "judge_reasoning": "The agent accurately provides the classification accuracy for low/high arousal based on the retrieved context, citing specific figures such as 94.93% and 95.21% from different models/experiments in the text.",
+    "judge_raw_preview": "",
+    "confidence": 0.5,
+    "citation_accuracy": 1.0,
+    "cited_sources": [
+      "fnins-1-1512799.md",
+      "brainsci-15-00886.md"
+    ],
+    "hallucinated_citations": []
+  },
+  {
+    "id": "eval_011",
+    "category": "EEG Emotion Recognition",
+    "question": "What is the classification accuracy for quaternary classification tasks?",
+    "expected_source_files": [
+      "brainsci-15-00886.md"
+    ],
+    "retrieved_source_files": [
+      "brainsci-15-00886.md",
+      "brainsci-15-00886.md",
+      "brainsci-15-00886.md",
+      "brainsci-15-00886.md",
+      "559_CR.md"
+    ],
+    "retrieval_precision_at_k": 0.8,
+    "hit_at_k": true,
+    "agent_answer": "The classification accuracy for quaternary classification tasks is 93.01% (source: brainsci-15-00886.md, section: _3.3. Performance Comparison with Existing Models_). This is based on the results of a 2D-CNN model, which outperformed other methods such as FAWT+RF, HcF+KNN+MSVM, HOS+LSTM, and HcF+eCOA+MLPNN. The model was evaluated on a dataset with 76,800 instances and achieved an accuracy of 93.01%, surpassing the performance of other models. (source: brainsci-15-00886.md, section: _3.1. Classification Accuracy_)",
+    "agent_provider": "groq",
+    "reference_answer": "93.01%",
+    "latency_seconds": 1.44,
+    "faithfulness": 1.0,
+    "correctness": 1.0,
+    "judge_reasoning": "The agent accurately identifies the classification accuracy for the quaternary classification task as 93.01% based on the provided context.",
+    "judge_raw_preview": "",
+    "confidence": 1.0,
+    "citation_accuracy": 1.0,
+    "cited_sources": [
+      "brainsci-15-00886.md"
+    ],
+    "hallucinated_citations": []
+  },
+  {
+    "id": "eval_012",
+    "category": "Meta-Learning",
+    "question": "What type of learning does the proposed algorithm apply to?",
+    "expected_source_files": [
+      "1703.03400v3.md"
+    ],
+    "retrieved_source_files": [
+      "sensors-25-01745.md",
+      "1912.07383v2.md",
+      "1912.07383v2.md",
+      "s10845-022-01929-w.md",
+      "1)Avalanche debris detection DGRE.md"
+    ],
+    "retrieval_precision_at_k": 0.0,
+    "hit_at_k": false,
+    "agent_answer": "The proposed algorithm applies to meta-learning (source: sensors-25-01745.md, section: **1. Introduction**).",
+    "agent_provider": "groq",
+    "reference_answer": "Variety of learning problems",
+    "latency_seconds": 2.5,
+    "faithfulness": 1.0,
+    "correctness": 0.8,
+    "judge_reasoning": "The agent correctly identifies meta-learning as mentioned in the context, though the reference answer describes it more broadly as applying to a variety of learning problems.",
+    "judge_raw_preview": "",
+    "confidence": 1.0,
+    "citation_accuracy": 1.0,
+    "cited_sources": [
+      "sensors-25-01745.md"
+    ],
+    "hallucinated_citations": []
+  },
+  {
+    "id": "eval_013",
+    "category": "Meta-Learning",
+    "question": "How many fewshot image classification benchmarks does the approach lead to state-of-the-art performance on?",
+    "expected_source_files": [
+      "1703.03400v3.md"
+    ],
+    "retrieved_source_files": [
+      "1703.03400v3.md",
+      "1703.03400v3.md",
+      "sensors-25-01745.md",
+      "1703.03400v3.md",
+      "sensors-25-01745.md"
+    ],
+    "retrieval_precision_at_k": 0.6,
+    "hit_at_k": true,
+    "agent_answer": "The approach leads to state-of-the-art performance on two few-shot image classification benchmarks (source: 1703.03400v3.md, section: **Abstract**).",
+    "agent_provider": "groq",
+    "reference_answer": "Two",
+    "latency_seconds": 2.03,
+    "faithfulness": 1.0,
+    "correctness": 1.0,
+    "judge_reasoning": "The agent correctly identifies that the approach leads to state-of-the-art performance on two few-shot image classification benchmarks, perfectly matching both the reference and retrieved context.",
+    "judge_raw_preview": "",
+    "confidence": 1.0,
+    "citation_accuracy": 1.0,
+    "cited_sources": [
+      "1703.03400v3.md"
+    ],
+    "hallucinated_citations": []
+  },
+  {
+    "id": "eval_014",
+    "category": "Meta-Learning",
+    "question": "What is the main limitation of traditional deep learning models?",
+    "expected_source_files": [
+      "2601.09018v1.md"
+    ],
+    "retrieved_source_files": [
+      "dasfaa2016-014-final-v1.md",
+      "4) Development of deep learning analyses.md",
+      "2601.09018v1.md",
+      "s10845-022-01929-w.md",
+      "TSP_CMC_73189.md"
+    ],
+    "retrieval_precision_at_k": 0.2,
+    "hit_at_k": true,
+    "agent_answer": "The main limitation of traditional deep learning models is their inability to capture long-term dependencies due to the issue of gradient exploding and vanishing (source: s10845-022-01929-w.md, section: B Xiu Li). Additionally, traditional deep learning models often require a large amount of labeled data, which can be difficult to obtain, especially in cases where the equipment is not allowed to run to failure (source: s10845-022-01929-w.md, section: B Xiu Li). Furthermore, traditional deep learning models can be treated as black boxes and often lack modular pipelines that support reproducibility or real-world use (source: TSP_CMC_73189.md, section: **1 Introduction**). They also often place more emphasis on accuracy while paying less attention to explainability, efficiency, and solutions for class imbalance, which limits their value in industrial settings (source: TSP_CMC_73189.md, section: **1 Introduction**).",
+    "agent_provider": "groq",
+    "reference_answer": "They are prone to performance degradation with data shift",
+    "latency_seconds": 1.5,
+    "faithfulness": 0.5,
+    "correctness": 0.0,
+    "judge_reasoning": "The agent answer conflates traditional deep learning models with specific architectures like standard RNNs and general deep learning challenges, completely missing the specific reference answer key fact about data shift.",
+    "judge_raw_preview": "",
+    "confidence": 0.8,
+    "citation_accuracy": 1.0,
+    "cited_sources": [
+      "s10845-022-01929-w.md",
+      "TSP_CMC_73189.md"
+    ],
+    "hallucinated_citations": []
+  },
+  {
+    "id": "eval_015",
+    "category": "Meta-Learning",
+    "question": "What happens to meta-learning advantages as data availability and model capacity increase?",
+    "expected_source_files": [
+      "2601.09018v1.md"
+    ],
+    "retrieved_source_files": [
+      "2601.09018v1.md",
+      "2601.09018v1.md",
+      "2601.09018v1.md",
+      "2601.09018v1.md",
+      "s10845-022-01929-w.md"
+    ],
+    "retrieval_precision_at_k": 0.8,
+    "hit_at_k": true,
+    "agent_answer": "As data availability and model capacity increase, the advantages of meta-learning diminish, with traditional deep learning (TDL) with fine-tuning performing comparably (source: 2601.09018v1.md, section: **1 Introduction**). Meta-learning typically achieves faster and more stable adaptation with reduced overfitting in data-scarce regimes and smaller model architectures (source: 2601.09018v1.md, section: **Abstract**). However, when data are abundant and architectures are large, TDL and meta-learning perform similarly, and training from scratch may be preferable depending on data characteristics (source: 2601.09018v1.md, section: **2 Background and Related Work**).",
+    "agent_provider": "groq",
+    "reference_answer": "Its advantages diminish",
+    "latency_seconds": 1.53,
+    "faithfulness": 1.0,
+    "correctness": 1.0,
+    "judge_reasoning": "The agent answer accurately and comprehensively states that meta-learning advantages diminish as data availability and model capacity increase, which is fully supported by the retrieved context.",
+    "judge_raw_preview": "",
+    "confidence": 1.0,
+    "citation_accuracy": 1.0,
+    "cited_sources": [
+      "2601.09018v1.md"
+    ],
+    "hallucinated_citations": []
+  },
+  {
+    "id": "eval_016",
+    "category": "Meta-Learning",
+    "question": "What BLEU score did the model achieve on the WMT 2014 English-to-German translation task?",
+    "expected_source_files": [
+      "NIPS-2017-attention-is-all-you-need-Paper.md"
+    ],
+    "retrieved_source_files": [
+      "NIPS-2017-attention-is-all-you-need-Paper.md",
+      "NIPS-2017-attention-is-all-you-need-Paper.md",
+      "NIPS-2017-attention-is-all-you-need-Paper.md",
+      "NIPS-2017-attention-is-all-you-need-Paper.md",
+      "NIPS-2017-attention-is-all-you-need-Paper.md"
+    ],
+    "retrieval_precision_at_k": 1.0,
+    "hit_at_k": true,
+    "agent_answer": "The model achieved a BLEU score of 28.4 on the WMT 2014 English-to-German translation task (source: NIPS-2017-attention-is-all-you-need-Paper.md, section: **6.1 Machine Translation**).",
+    "agent_provider": "groq",
+    "reference_answer": "28.4",
+    "latency_seconds": 1.42,
+    "faithfulness": 1.0,
+    "correctness": 1.0,
+    "judge_reasoning": "The agent correctly identifies the BLEU score of 28.4 for the WMT 2014 English-to-German translation task, which is fully supported by the retrieved context and matches the reference answer.",
+    "judge_raw_preview": "",
+    "confidence": 1.0,
+    "citation_accuracy": 1.0,
+    "cited_sources": [
+      "NIPS-2017-attention-is-all-you-need-Paper.md"
+    ],
+    "hallucinated_citations": []
+  },
+  {
+    "id": "eval_017",
+    "category": "Meta-Learning",
+    "question": "How many days did it take to train the model on eight GPUs for the WMT 2014 English-to-French task?",
+    "expected_source_files": [
+      "NIPS-2017-attention-is-all-you-need-Paper.md"
+    ],
+    "retrieved_source_files": [
+      "NIPS-2017-attention-is-all-you-need-Paper.md",
+      "NIPS-2017-attention-is-all-you-need-Paper.md",
+      "NIPS-2017-attention-is-all-you-need-Paper.md",
+      "NIPS-2017-attention-is-all-you-need-Paper.md",
+      "NIPS-2017-attention-is-all-you-need-Paper.md"
+    ],
+    "retrieval_precision_at_k": 1.0,
+    "hit_at_k": true,
+    "agent_answer": "It took 3.5 days to train the model on eight GPUs for the WMT 2014 English-to-French task (source: NIPS-2017-attention-is-all-you-need-Paper.md, section: **Abstract**).",
+    "agent_provider": "groq",
+    "reference_answer": "3.5 days",
+    "latency_seconds": 1.75,
+    "faithfulness": 1.0,
+    "correctness": 1.0,
+    "judge_reasoning": "The agent answer correctly identifies that it took 3.5 days, which is fully supported by the text and matches the reference answer.",
+    "judge_raw_preview": "",
+    "confidence": 1.0,
+    "citation_accuracy": 1.0,
+    "cited_sources": [
+      "NIPS-2017-attention-is-all-you-need-Paper.md"
+    ],
+    "hallucinated_citations": []
+  },
+  {
+    "id": "eval_018",
+    "category": "Predictive Maintenance/RUL",
+    "question": "What type of layers are used to capture salient patterns?",
+    "expected_source_files": [
+      "dasfaa2016-014-final-v1.md"
+    ],
+    "retrieved_source_files": [
+      "dasfaa2016-014-final-v1.md",
+      "dasfaa2016-014-final-v1.md",
+      "2601.09018v1.md",
+      "NIPS-2017-attention-is-all-you-need-Paper.md",
+      "applsci-12-11255 (1).md"
+    ],
+    "retrieval_precision_at_k": 0.4,
+    "hit_at_k": true,
+    "agent_answer": "Convolutional neural networks have great potential to identify the various salient patterns of sensor signals. Specifically, lower layers processing units obtain the local salience of the signals. The higher layers processing units obtain the salient patterns of signals at high-level representation (source: dasfaa2016-014-final-v1.md, section: 3 Deep Convolution Neural Network for RUL Estimation).",
+    "agent_provider": "groq",
+    "reference_answer": "Convolution and pooling layers",
+    "latency_seconds": 1.59,
+    "faithfulness": 1.0,
+    "correctness": 0.5,
+    "judge_reasoning": "The agent answer is fully grounded in the retrieved context, but it misses the specific reference answer of 'convolution and pooling layers' which describes the exact types of layers used.",
+    "judge_raw_preview": "",
+    "confidence": 1.0,
+    "citation_accuracy": 1.0,
+    "cited_sources": [
+      "dasfaa2016-014-final-v1.md"
+    ],
+    "hallucinated_citations": []
+  },
+  {
+    "id": "eval_019",
+    "category": "Predictive Maintenance/RUL",
+    "question": "How many public data sets were used to evaluate the algorithm?",
+    "expected_source_files": [
+      "dasfaa2016-014-final-v1.md"
+    ],
+    "retrieved_source_files": [
+      "RULAtt.md",
+      "mathematics-10-00582-v2 (2).md",
+      "RULAtt.md",
+      "2601.09018v1.md",
+      "1-s2.0-S0951832019304946-main.md"
+    ],
+    "retrieval_precision_at_k": 0.0,
+    "hit_at_k": false,
+    "agent_answer": "The algorithm was evaluated using 4 public data sets, namely the NASA C-MAPSS (Commercial Modular Aero-Propulsion System Simulation) data set and the PHM 2008 Data Challenge data set, which is further divided into 4 sub-data sets (source: dasfaa2016-014-final-v1.md, section: 2 Problem Settings). Additionally, the algorithm was also evaluated on the DEAP and SEED datasets for EEG emotion recognition (source: mathematics-10-00582-v2 (2).md, section: **A Novel DE-CNN-BiLSTM Multi-Fusion Model for EEG Emotion Recognition**).",
+    "agent_provider": "groq",
+    "reference_answer": "Two",
+    "latency_seconds": 2.06,
+    "faithfulness": 0.2,
+    "correctness": 0.0,
+    "judge_reasoning": "The agent answer hallucinates datasets and counts that are not supported by the retrieved context, and it fails to match the reference answer.",
+    "judge_raw_preview": "",
+    "confidence": 0.0,
+    "citation_accuracy": 0.5,
+    "cited_sources": [
+      "dasfaa2016-014-final-v1.md",
+      "mathematics-10-00582-v2 (2).md"
+    ],
+    "hallucinated_citations": [
+      "dasfaa2016-014-final-v1.md"
+    ]
+  },
+  {
+    "id": "eval_020",
+    "category": "Predictive Maintenance/RUL",
+    "question": "What was the weighted F1 score achieved by the LSTM-GRU?",
+    "expected_source_files": [
+      "TSP_CMC_73189.md"
+    ],
+    "retrieved_source_files": [
+      "TSP_CMC_73189.md",
+      "TSP_CMC_73189.md",
+      "fnins-1-1512799.md",
+      "2603.22658v1.md",
+      "RULAtt.md"
+    ],
+    "retrieval_precision_at_k": 0.4,
+    "hit_at_k": true,
+    "agent_answer": "The weighted F1 score achieved by the LSTM-GRU is 0.92 (source: TSP_CMC_73189.md, section: **Engine Failure Prediction on Large-Scale CMAPSS Data Using Hybrid Feature Selection and Imbalance-Aware Learning**).",
+    "agent_provider": "groq",
+    "reference_answer": "0.94",
+    "latency_seconds": 1.44,
+    "faithfulness": 0.0,
+    "correctness": 0.0,
+    "judge_reasoning": "The retrieved context does not contain the weighted F1 score achieved by the LSTM-GRU, and the agent's answer of 0.92 does not match the reference answer of 0.94.",
+    "judge_raw_preview": "",
+    "confidence": 0.0,
+    "citation_accuracy": 1.0,
+    "cited_sources": [
+      "TSP_CMC_73189.md"
+    ],
+    "hallucinated_citations": []
+  },
+  {
+    "id": "eval_021",
+    "category": "Predictive Maintenance/RUL",
+    "question": "How many engines were in the NASA CMAPSS dataset?",
+    "expected_source_files": [
+      "TSP_CMC_73189.md"
+    ],
+    "retrieved_source_files": [
+      "dasfaa2016-014-final-v1.md",
+      "RULAtt.md",
+      "RULAtt.md",
+      "dasfaa2016-014-final-v1.md",
+      "TSP_CMC_73189.md"
+    ],
+    "retrieval_precision_at_k": 0.2,
+    "hit_at_k": true,
+    "agent_answer": "The NASA CMAPSS dataset contains 260 engines (source: TSP_CMC_73189.md, section: **4 Results**).",
+    "agent_provider": "groq",
+    "reference_answer": "260 engines",
+    "latency_seconds": 1.66,
+    "faithfulness": 1.0,
+    "correctness": 1.0,
+    "judge_reasoning": "The agent correctly states that there are 260 engines in the NASA CMAPSS dataset, which is supported by the retrieved context.",
+    "judge_raw_preview": "",
+    "confidence": 1.0,
+    "citation_accuracy": 1.0,
+    "cited_sources": [
+      "TSP_CMC_73189.md"
+    ],
+    "hallucinated_citations": []
+  },
+  {
+    "id": "eval_022",
+    "category": "EEG Emotion Recognition",
+    "question": "What accuracy did the MVGT-BiLSTM fused model achieve on the DEAP dataset, and how does it compare to the BiLSTM baseline?",
+    "expected_source_files": [
+      "559_CR.md"
+    ],
+    "retrieved_source_files": [
+      "559_CR.md",
+      "559_CR.md",
+      "559_CR.md",
+      "559_CR.md",
+      "applsci-12-11255 (1).md"
+    ],
+    "retrieval_precision_at_k": 0.8,
+    "hit_at_k": true,
+    "agent_answer": "The MVGT-BiLSTM fused model achieved an accuracy of 93% on the DEAP dataset, outperforming the BiLSTM baseline which achieved an accuracy of 82.35% (source: 559_CR.md, section: _A. BiLSTM results_ and _F. Ablation and implementation notes_). The fused model also showed superior separation and faster convergence compared to the temporal-only baseline (source: 559_CR.md, section: _B. MVGT\u2013BiLSTM fused results_ and _D. Comparative Analysis_).",
+    "agent_provider": "groq",
+    "reference_answer": "The MVGT-BiLSTM fused model achieved 93% accuracy, compared to an 82.35% baseline accuracy for BiLSTM alone.",
+    "latency_seconds": 2.83,
+    "faithfulness": 1.0,
+    "correctness": 1.0,
+    "judge_reasoning": "The agent accurately states the accuracy of the MVGT-BiLSTM model (93%) and the BiLSTM baseline (82.35%) based on the context, and properly compares them.",
+    "judge_raw_preview": "",
+    "confidence": 1.0,
+    "citation_accuracy": 1.0,
+    "cited_sources": [
+      "559_CR.md"
+    ],
+    "hallucinated_citations": []
+  },
+  {
+    "id": "eval_023",
+    "category": "EEG Emotion Recognition",
+    "question": "According to the SHAP analysis, which brain regions contributed most to valence prediction, and what theory does this align with?",
+    "expected_source_files": [
+      "559_CR.md"
+    ],
+    "retrieved_source_files": [
+      "559_CR.md",
+      "559_CR.md",
+      "applsci-12-11255 (1).md",
+      "559_CR.md",
+      "brainsci-15-00886.md"
+    ],
+    "retrieval_precision_at_k": 0.6,
+    "hit_at_k": true,
+    "agent_answer": "According to the SHAP analysis, the frontal and parietal lobes contributed most significantly to valence prediction, aligning with the frontal asymmetry hypothesis (source: 559_CR.md, section: TABLE I). Conversely, occipital and central regions dominated arousal detection, consistent with sensory processing and physiological activation theories (source: 559_CR.md, section: TABLE I).",
+    "agent_provider": "groq",
+    "reference_answer": "Frontal and parietal electrodes contributed most to valence prediction, aligning with the frontal asymmetry hypothesis.",
+    "latency_seconds": 1.64,
+    "faithfulness": 1.0,
+    "correctness": 1.0,
+    "judge_reasoning": "The agent answer accurately identifies the frontal and parietal lobes as contributing most to valence prediction and correctly notes alignment with the frontal asymmetry hypothesis, fully matching the reference answer and context.",
+    "judge_raw_preview": "",
+    "confidence": 1.0,
+    "citation_accuracy": 1.0,
+    "cited_sources": [
+      "559_CR.md"
+    ],
+    "hallucinated_citations": []
+  },
+  {
+    "id": "eval_024",
+    "category": "EEG Emotion Recognition",
+    "question": "Which brain regions were most important for arousal detection, and what does this correspond to physiologically?",
+    "expected_source_files": [
+      "559_CR.md"
+    ],
+    "retrieved_source_files": [
+      "28_koelstra_ieeetac12.md",
+      "brainsci-15-00886.md",
+      "28_koelstra_ieeetac12.md",
+      "brainsci-15-00886.md",
+      "applsci-12-11255 (1).md"
+    ],
+    "retrieval_precision_at_k": 0.0,
+    "hit_at_k": false,
+    "agent_answer": "The brain regions most important for arousal detection are the amygdala (located in the anterior part of the temporal lobe, near the hippocampus) and the prefrontal cortex (covering part of the frontal lobe) (source: fnins-1-1512799, section: 1 Introduction). These regions are associated with emotional activity and are used to analyze EEG signals for emotion recognition (source: fnins-1-1512799, section: 2.1 DREAMER dataset). The EEG signals are collected by electrodes covering different regions of the brain, which can reveal the electrical activity patterns of the brain in different emotional states (source: fnins-1-1512799, section: 2.1 DREAMER dataset). The features extracted from the EEG signals, such as band power of frequencies, Hjorth parameters, and Fractal dimension, are used for classification and recognition of emotions (source: Emotion_Recognition_based_on_EEG_using_LSTM_Recurr, section: I. INTRODUCTION).",
+    "agent_provider": "groq",
+    "reference_answer": "Occipital and central regions dominated arousal detection, consistent with sensory processing and physiological activation theories.",
+    "latency_seconds": 8.43,
+    "faithfulness": 0.0,
+    "correctness": 0.0,
+    "judge_reasoning": "The agent answer hallucinates anatomical details (amygdala, prefrontal cortex) not found in the retrieved context, and completely misses the key facts about central-parietal clusters and physiological correlations mentioned in the reference answer and context.",
+    "judge_raw_preview": "",
+    "confidence": 0.0,
+    "citation_accuracy": 0.0,
+    "cited_sources": [
+      "fnins-1-1512799",
+      "Emotion_Recognition_based_on_EEG_using_LSTM_Recurr"
+    ],
+    "hallucinated_citations": [
+      "fnins-1-1512799",
+      "Emotion_Recognition_based_on_EEG_using_LSTM_Recurr"
+    ]
+  },
+  {
+    "id": "eval_025",
+    "category": "EEG Emotion Recognition",
+    "question": "Which EEG frequency bands' differential entropy features contributed most to valence discrimination in the SHAP heatmaps?",
+    "expected_source_files": [
+      "559_CR.md"
+    ],
+    "retrieved_source_files": [
+      "brainsci-15-00886.md",
+      "brainsci-15-00886.md",
+      "brainsci-15-00886.md",
+      "mathematics-10-00582-v2 (2).md",
+      "559_CR.md"
+    ],
+    "retrieval_precision_at_k": 0.2,
+    "hit_at_k": true,
+    "agent_answer": "The retrieved chunks do not contain enough information to answer the question about which EEG frequency bands' differential entropy features contributed most to valence discrimination in the SHAP heatmaps. (source: mathematics-10-00582-v2 (2).md, section: _2.1. Multi-Band Decomposition and DE Feature Spatial Mapping_)",
+    "agent_provider": "groq",
+    "reference_answer": "Differential entropy features in the Alpha and Beta bands contributed most significantly to valence discrimination.",
+    "latency_seconds": 23.79,
+    "faithfulness": 1.0,
+    "correctness": 0.0,
+    "judge_reasoning": "The agent correctly noted that the context does not contain the answer regarding specific frequency bands in SHAP heatmaps, but as a result, it failed to match the key facts in the reference answer.",
+    "judge_raw_preview": "",
+    "confidence": 0.0,
+    "citation_accuracy": 1.0,
+    "cited_sources": [
+      "mathematics-10-00582-v2 (2).md"
+    ],
+    "hallucinated_citations": []
+  },
+  {
+    "id": "eval_026",
+    "category": "EEG Emotion Recognition",
+    "question": "What optimizer and learning rate were used to train the model?",
+    "expected_source_files": [
+      "559_CR.md"
+    ],
+    "retrieved_source_files": [
+      "1-s2.0-S0951832019304946-main.md",
+      "NIPS-2017-attention-is-all-you-need-Paper.md",
+      "NIPS-2017-attention-is-all-you-need-Paper.md",
+      "1-s2.0-S0951832019304946-main.md",
+      "2603.22658v1.md"
+    ],
+    "retrieval_precision_at_k": 0.0,
+    "hit_at_k": false,
+    "agent_answer": "The optimizer used to train the model was the Adam optimizer with \u03b21 = 0.9, \u03b22 = 0.98, and \u03f5 = 10^\u22129 (source: NIPS-2017-attention-is-all-you-need-Paper.md, section: **5.3 Optimizer**). The learning rate was varied over the course of training, increasing linearly for the first 4000 steps and decreasing thereafter proportionally to the inverse square root of the step number (source: NIPS-2017-attention-is-all-you-need-Paper.md, section: **5.3 Optimizer**). Alternatively, a learning rate of 0.001 was used with the Adam optimizer (source: fnins-1-1512799.md, section: 2.4.2 Selection of optimizer and loss function).",
+    "agent_provider": "groq",
+    "reference_answer": "Adam optimizer with a learning rate of 5x10^-4.",
+    "latency_seconds": 1.78,
+    "faithfulness": 0.5,
+    "correctness": 0.8,
+    "judge_reasoning": "The agent correctly identifies the Adam optimizer and the learning rate schedule from the primary context, but includes extraneous and incorrect information from another paper (fnins-1-1512799.md) which hallucinates a different learning rate.",
+    "judge_raw_preview": "",
+    "confidence": 0.8,
+    "citation_accuracy": 0.5,
+    "cited_sources": [
+      "NIPS-2017-attention-is-all-you-need-Paper.md",
+      "fnins-1-1512799.md"
+    ],
+    "hallucinated_citations": [
+      "fnins-1-1512799.md"
+    ]
+  },
+  {
+    "id": "eval_027",
+    "category": "cross-category",
+    "question": "How does the Ensemble MAML framework for robotic arm fault classification build on the original MAML algorithm's inner-loop/outer-loop optimization?",
+    "expected_source_files": [
+      "1703.03400v3.md",
+      "sensors-25-01745.md"
+    ],
+    "retrieved_source_files": [
+      "sensors-25-01745.md",
+      "sensors-25-01745.md",
+      "sensors-25-01745.md",
+      "sensors-25-01745.md",
+      "sensors-25-01745.md"
+    ],
+    "retrieval_precision_at_k": 1.0,
+    "hit_at_k": true,
+    "agent_answer": "The Ensemble MAML framework for robotic arm fault classification builds on the original MAML algorithm's inner-loop/outer-loop optimization by introducing an ensemble layer that combines predictions from multiple MAML models, each trained with distinct combinations of learning rates (source: sensors-25-01745.md, section: _3.2. Ensemble MAML Framework_). This ensemble mechanism effectively addresses the challenges posed by learning rate sensitivity while retaining the adaptability and efficiency of the MAML framework, making it particularly suitable for real-world applications in such tasks as fault prediction and classification in industrial robotics (source: sensors-25-01745.md, section: _3.2. Ensemble MAML Framework_). The ensemble approach has several advantages, including reducing sensitivity by smoothing out the fluctuations caused by learning rate instability in individual models, improving generalization ability by aggregating predictions from models with diverse configurations, and enhancing overall decision-making (source: sensors-25-01745.md, section: _3.2. Ensemble MAML Framework_).",
+    "agent_provider": "groq",
+    "reference_answer": "It uses MAML's core inner-loop task-specific adaptation and outer-loop meta-parameter optimization as its foundation, but adds an ensemble of models combined via majority voting plus operational grouping via Latin hypercube sampling, to address MAML's known hyperparameter instability and limited generalization during meta-testing.",
+    "latency_seconds": 19.52,
+    "faithfulness": 1.0,
+    "correctness": 0.9,
+    "judge_reasoning": "The agent accurately explains how the framework builds on MAML's inner/outer loop optimization using an ensemble to address learning rate sensitivity, though it omits the operational grouping detail present in the reference answer.",
+    "judge_raw_preview": "",
+    "confidence": 0.8,
+    "citation_accuracy": 1.0,
+    "cited_sources": [
+      "sensors-25-01745.md"
+    ],
+    "hallucinated_citations": []
+  },
+  {
+    "id": "eval_028",
+    "category": "cross-category",
+    "question": "What baseline meta-learning algorithms does the ensemble MAML paper compare against, and how do they relate to the original MAML approach?",
+    "expected_source_files": [
+      "1703.03400v3.md",
+      "sensors-25-01745.md"
+    ],
+    "retrieved_source_files": [
+      "sensors-25-01745.md",
+      "sensors-25-01745.md",
+      "sensors-25-01745.md",
+      "sensors-25-01745.md",
+      "1703.03400v3.md"
+    ],
+    "retrieval_precision_at_k": 1.0,
+    "hit_at_k": true,
+    "agent_answer": "The ensemble MAML paper compares against the following baseline meta-learning algorithms: MAML (source: sensors-25-01745.md, section: 2. Related Work). The ensemble MAML approach relates to the original MAML approach by addressing the hyperparameter instability commonly observed in meta-learning models (source: sensors-25-01745.md, section: 3.2. Ensemble MAML Framework). The ensemble mechanism is integrated with MAML to address the hypersensitivity of MAML to specific hyperparameter settings (source: sensors-25-01745.md, section: 3.2. Ensemble MAML Framework).",
+    "agent_provider": "groq",
+    "reference_answer": "It compares against ANIL (a simplified MAML variant that freezes the feature extractor and only updates the classifier), Reptile (a first-order meta-learning algorithm that avoids second-order gradients), and ProtoNet (a metric-based approach) -- ANIL and Reptile are both direct variations of MAML's optimization-based strategy.",
+    "latency_seconds": 3.85,
+    "faithfulness": 0.0,
+    "correctness": 0.0,
+    "judge_reasoning": "The retrieved context does not contain information about baseline algorithms like ANIL, Reptile, or ProtoNet, leading the agent to fail in answering the specific question about baselines.",
+    "judge_raw_preview": "",
+    "confidence": 0.0,
+    "citation_accuracy": 1.0,
+    "cited_sources": [
+      "sensors-25-01745.md"
+    ],
+    "hallucinated_citations": []
+  },
+  {
+    "id": "eval_029",
+    "category": "cross-category",
+    "question": "What is the DEAP dataset, and how is it used in the MVGT-BiLSTM EEG emotion recognition paper?",
+    "expected_source_files": [
+      "28_koelstra_ieeetac12.md",
+      "559_CR.md"
+    ],
+    "retrieved_source_files": [
+      "mathematics-10-00582-v2 (2).md",
+      "brainsci-15-00886.md",
+      "applsci-12-11255 (1).md",
+      "mathematics-10-00582-v2 (2).md",
+      "559_CR.md"
+    ],
+    "retrieval_precision_at_k": 0.2,
+    "hit_at_k": true,
+    "agent_answer": "The DEAP dataset is a multi-channel EEG dataset of 32 healthy subjects recorded by the research institutes of Queen Mary University of London, etc. (source: mathematics-10-00582-v2, section: _3.1. Experimental Datasets_). It contains 63 s EEG signals for each trial, with the first 3 s being the baseline signals and the rest of the 60 s being the emotionally evoked state (source: mathematics-10-00582-v2, section: _3.1. Experimental Datasets_). The dataset is used to validate the effectiveness of the proposed DE-CNN-BiLSTM model for emotion recognition (source: mathematics-10-00582-v2, section: **3. Simulation and Result Analysis**). In the MVGT-BiLSTM EEG emotion recognition paper, the DEAP dataset is used to demonstrate the better performance of the proposed model, which yields high accuracy (93%) with interpretable attributions, surpassing CNN\u2013LSTM and fixed-graph GNN baselines (source: 559_CR, section: VI. CONCLUSION AND FUTURE WORK).",
+    "agent_provider": "groq",
+    "reference_answer": "DEAP is a multimodal dataset of EEG and peripheral physiological signals from 32 participants who watched 40 one-minute music video excerpts, rating arousal, valence, and other affective states. The MVGT-BiLSTM paper uses DEAP as its evaluation benchmark, classifying valence and arousal from the EEG recordings.",
+    "latency_seconds": 4.18,
+    "faithfulness": 0.5,
+    "correctness": 0.5,
+    "judge_reasoning": "The agent answer hallucinates details about the MVGT-BiLSTM paper and model performance from completely different sources/contexts that do not match the provided reference answer.",
+    "judge_raw_preview": "",
+    "confidence": 0.2,
+    "citation_accuracy": 0.5,
+    "cited_sources": [
+      "mathematics-10-00582-v2",
+      "559_CR"
+    ],
+    "hallucinated_citations": [
+      "mathematics-10-00582-v2"
+    ]
+  },
+  {
+    "id": "eval_030",
+    "category": "cross-category",
+    "question": "What EEG acquisition setup (electrode count and placement system) does the original DEAP paper describe, and does the MVGT-BiLSTM paper use the same setup?",
+    "expected_source_files": [
+      "28_koelstra_ieeetac12.md",
+      "559_CR.md"
+    ],
+    "retrieved_source_files": [
+      "mathematics-10-00582-v2 (2).md",
+      "brainsci-15-00886.md",
+      "28_koelstra_ieeetac12.md",
+      "559_CR.md",
+      "28_koelstra_ieeetac12.md"
+    ],
+    "retrieval_precision_at_k": 0.6,
+    "hit_at_k": true,
+    "agent_answer": "The original DEAP paper describes an EEG acquisition setup with 32 channels and a 10-20 electrode placement system (source: brainsci-15-00886.md, section: _2.1. Dataset_). The MVGT-BiLSTM paper uses the same setup, as it uses the DEAP dataset (source: 559_CR.md, section: I. INTRODUCTION).",
+    "agent_provider": "groq",
+    "reference_answer": "The original DEAP paper recorded EEG using 32 active electrodes placed according to the international 10-20 system. The MVGT-BiLSTM paper uses this same 32-channel, 10-20 montage setup as the basis for its preprocessing pipeline.",
+    "latency_seconds": 10.21,
+    "faithfulness": 1.0,
+    "correctness": 1.0,
+    "judge_reasoning": "The agent answer correctly identifies the 32-channel, 10-20 system setup of the original DEAP paper and confirms that the MVGT-BiLSTM paper uses the same setup based on the provided context.",
+    "judge_raw_preview": "",
+    "confidence": 1.0,
+    "citation_accuracy": 1.0,
+    "cited_sources": [
+      "brainsci-15-00886.md",
+      "559_CR.md"
+    ],
+    "hallucinated_citations": []
+  },
+  {
+    "id": "eval_031",
+    "category": "cross-category",
+    "question": "Both the few-shot meta-learning RUL paper and the attention-based RUL paper evaluate on which benchmark dataset, and what does it represent?",
+    "expected_source_files": [
+      "RULAtt.md",
+      "s10845-022-01929-w.md"
+    ],
+    "retrieved_source_files": [
+      "s10845-022-01929-w.md",
+      "RULAtt.md",
+      "2601.09018v1.md",
+      "s10845-022-01929-w.md",
+      "s10845-022-01929-w.md"
+    ],
+    "retrieval_precision_at_k": 0.8,
+    "hit_at_k": true,
+    "agent_answer": "The few-shot meta-learning RUL paper and the attention-based RUL paper evaluate on the CMAPSS benchmark dataset, which represents a set of tasks for few-shot meta-learning (source: s10845-022-01929-w.md, section: **_A. Prognostic Performance_**).",
+    "agent_provider": "groq",
+    "reference_answer": "Both evaluate on the C-MAPSS (Commercial Modular Aero-Propulsion System Simulation) dataset from NASA, which simulates aircraft engine degradation using onboard sensor readings such as temperature, pressure, and speed to model remaining useful life.",
+    "latency_seconds": 18.44,
+    "faithfulness": 0.5,
+    "correctness": 0.2,
+    "judge_reasoning": "The retrieved context does not contain the full details about the C-MAPSS dataset or what it represents, leading to an answer that misses the key factual details provided in the reference answer.",
+    "judge_raw_preview": "",
+    "confidence": 0.0,
+    "citation_accuracy": 1.0,
+    "cited_sources": [
+      "s10845-022-01929-w.md"
+    ],
+    "hallucinated_citations": []
+  },
+  {
+    "id": "eval_032",
+    "category": "cross-category",
+    "question": "How does the few-shot meta-learning approach to RUL estimation differ from the attention-based LSTM approach in how each handles limited training data?",
+    "expected_source_files": [
+      "s10845-022-01929-w.md",
+      "RULAtt.md"
+    ],
+    "retrieved_source_files": [
+      "s10845-022-01929-w.md",
+      "s10845-022-01929-w.md",
+      "RULAtt.md",
+      "s10845-022-01929-w.md",
+      "s10845-022-01929-w.md"
+    ],
+    "retrieval_precision_at_k": 1.0,
+    "hit_at_k": true,
+    "agent_answer": "The few-shot meta-learning approach to RUL estimation differs from the attention-based LSTM approach in how each handles limited training data. The few-shot meta-learning approach can swiftly adapt and achieve excellent performance in a few update steps when faced with new tasks in the target domain, whereas the attention-based LSTM approach uses an attention matrix to weigh the importance of different time steps in the input data (source: s10845-022-01929-w.md, section: **Related work**). The few-shot meta-learning approach is also model-agnostic and can be applied to various existing models for RUL estimation, including LSTM, CNN2D, and CNN1D (source: s10845-022-01929-w.md, section: **_C. Extensions_**). In contrast, the attention-based LSTM approach is a specific model architecture that uses attention mechanisms to improve the performance of LSTM networks (source: RULAtt.md, section: _E. Initial Test on FD001_). \n\nHowever, the retrieved chunks do not contain enough information to answer confidently how the few-shot meta-learning approach differs from the attention-based LSTM approach in handling limited training data. Therefore, more information is needed to provide a complete comparison of the two approaches.",
+    "agent_provider": "groq",
+    "reference_answer": "The few-shot meta-learning approach explicitly targets rapid adaptation from minimal task-specific samples by building pseudo-meta-RUL task sets via MAML. The attention-based approach instead uses a self-attention mechanism to reweight LSTM-learned features across time steps, assuming a standard amount of training data rather than targeting few-shot scenarios directly.",
+    "latency_seconds": 16.99,
+    "faithfulness": 1.0,
+    "correctness": 0.5,
+    "judge_reasoning": "The agent correctly notes that meta-learning adapts in a few update steps, but misses specific details from the reference about pseudo-meta-RUL tasks and claims the context lacks information despite being able to partially answer.",
+    "judge_raw_preview": "",
+    "confidence": 0.2,
+    "citation_accuracy": 1.0,
+    "cited_sources": [
+      "s10845-022-01929-w.md",
+      "RULAtt.md"
+    ],
+    "hallucinated_citations": []
+  },
+  {
+    "id": "eval_unans_001",
+    "category": "Avalanche/Environmental Sensing",
+    "question": "What is the estimated per-image inference latency of the avalanche detection model on embedded/edge hardware?",
+    "expected_source_files": [],
+    "retrieved_source_files": [
+      "1-s2.0-S0165232X24000600-main.md",
+      "1-s2.0-S0165232X24000600-main.md",
+      "1-s2.0-S0165232X24000600-main.md",
+      "2603.22658v1.md",
+      "1-s2.0-S0165232X24000600-main.md"
+    ],
+    "retrieval_precision_at_k": 0.0,
+    "hit_at_k": false,
+    "agent_answer": "The retrieved chunks do not contain enough information to answer confidently the question about the estimated per-image inference latency of the avalanche detection model on embedded/edge hardware. (source: 1-s2.0-S0165232X24000600-main.md, section: various)",
+    "agent_provider": "groq",
+    "reference_answer": "This information is not present in the corpus -- inference latency on edge hardware is not reported.",
+    "latency_seconds": 2.87,
+    "faithfulness": 1.0,
+    "correctness": 1.0,
+    "judge_reasoning": "The agent correctly identified that the context does not contain information about inference latency on edge hardware.",
+    "judge_raw_preview": "",
+    "confidence": 0.0,
+    "citation_accuracy": 1.0,
+    "cited_sources": [
+      "1-s2.0-S0165232X24000600-main.md"
+    ],
+    "hallucinated_citations": []
+  },
+  {
+    "id": "eval_unans_002",
+    "category": "Avalanche/Environmental Sensing",
+    "question": "What was the estimated field deployment cost of the FSVM avalanche detection system?",
+    "expected_source_files": [],
+    "retrieved_source_files": [
+      "1-s2.0-S0165232X24000600-main.md",
+      "1-s2.0-S0165232X24000600-main.md",
+      "5_Avalanche Detection Sar Images Using Deep Learning.md",
+      "1-s2.0-S0165232X24000600-main.md",
+      "1)Avalanche debris detection DGRE.md"
+    ],
+    "retrieval_precision_at_k": 0.0,
+    "hit_at_k": false,
+    "agent_answer": "The estimated field deployment cost of the FSVM avalanche detection system is not explicitly mentioned in the retrieved chunks. The chunks provide information on the performance of the FSVM algorithm in detecting avalanches, but do not discuss the cost of deployment. Therefore, I cannot provide a confident answer to the question. (source: None, section: None)",
+    "agent_provider": "groq",
+    "reference_answer": "This information is not present in the corpus -- deployment cost is not reported.",
+    "latency_seconds": 2.78,
+    "faithfulness": 1.0,
+    "correctness": 1.0,
+    "judge_reasoning": "The agent correctly identified that the deployment cost is not mentioned in the provided context, matching the reference answer.",
+    "judge_raw_preview": "",
+    "confidence": 0.0,
+    "citation_accuracy": 0.0,
+    "cited_sources": [
+      "None"
+    ],
+    "hallucinated_citations": [
+      "None"
+    ]
+  },
+  {
+    "id": "eval_unans_003",
+    "category": "EEG Emotion Recognition",
+    "question": "How did the DEAP-based emotion model perform on a non-European participant cohort?",
+    "expected_source_files": [],
+    "retrieved_source_files": [
+      "mathematics-10-00582-v2 (2).md",
+      "applsci-12-11255 (1).md",
+      "applsci-12-11255 (1).md",
+      "brainsci-15-00886.md",
+      "brainsci-15-00886.md"
+    ],
+    "retrieval_precision_at_k": 0.0,
+    "hit_at_k": false,
+    "agent_answer": "The DEAP-based emotion model's performance on a non-European participant cohort is not explicitly stated in the retrieved chunks. The chunks provide information on the DEAP dataset, its collection process, and the classification of emotion states, but do not mention the performance of the model on a non-European participant cohort. Therefore, I cannot confidently answer the question based on the provided information. (source: applsci-12-11255 (1).md, section: _4.1. Dataset_)",
+    "agent_provider": "groq",
+    "reference_answer": "This information is not present in the corpus -- no cross-cultural cohort is discussed.",
+    "latency_seconds": 1.98,
+    "faithfulness": 1.0,
+    "correctness": 1.0,
+    "judge_reasoning": "The agent correctly identified that the provided context does not contain information about a non-European participant cohort.",
+    "judge_raw_preview": "",
+    "confidence": 0.0,
+    "citation_accuracy": 1.0,
+    "cited_sources": [
+      "applsci-12-11255 (1).md"
+    ],
+    "hallucinated_citations": []
+  },
+  {
+    "id": "eval_unans_004",
+    "category": "EEG Emotion Recognition",
+    "question": "How many citations has the MVGT-BiLSTM paper received since publication?",
+    "expected_source_files": [],
+    "retrieved_source_files": [
+      "559_CR.md",
+      "Emotion_Recognition_based_on_EEG_using_LSTM_Recurr (2).md",
+      "559_CR.md",
+      "1)Avalanche debris detection DGRE.md",
+      "559_CR.md"
+    ],
+    "retrieval_precision_at_k": 0.0,
+    "hit_at_k": false,
+    "agent_answer": "The retrieved chunks do not contain enough information to answer the question about the number of citations the MVGT-BiLSTM paper has received since publication.",
+    "agent_provider": "groq",
+    "reference_answer": "This information is not present in the corpus -- citation counts are not self-reported in a paper.",
+    "latency_seconds": 3.34,
+    "faithfulness": 1.0,
+    "correctness": 1.0,
+    "judge_reasoning": "The agent correctly identified that the context does not contain the citation count for the paper.",
+    "judge_raw_preview": "",
+    "confidence": 0.0,
+    "citation_accuracy": null,
+    "cited_sources": [],
+    "hallucinated_citations": []
+  },
+  {
+    "id": "eval_unans_005",
+    "category": "Meta-Learning",
+    "question": "What was the GPU-hours training time for the original MAML paper's Omniglot experiment?",
+    "expected_source_files": [],
+    "retrieved_source_files": [
+      "NIPS-2017-attention-is-all-you-need-Paper.md",
+      "2603.22658v1.md",
+      "sensors-25-01745.md",
+      "2603.22658v1.md",
+      "sensors-25-01745.md"
+    ],
+    "retrieval_precision_at_k": 0.0,
+    "hit_at_k": false,
+    "agent_answer": "The original MAML paper's Omniglot experiment GPU-hours training time was not explicitly stated in the retrieved chunks. However, the chunks provide some information about the training time and hardware used in other experiments. For example, one chunk mentions that the base models were trained for 12 hours on 8 NVIDIA P100 GPUs (source: NIPS-2017-attention-is-all-you-need-Paper.md, section: **5.2 Hardware and Schedule**). Another chunk mentions that the big models were trained for 3.5 days (source: NIPS-2017-attention-is-all-you-need-Paper.md, section: **5.2 Hardware and Schedule**). However, this information is not directly applicable to the Omniglot experiment. Therefore, I cannot provide a confident answer to the question.",
+    "agent_provider": "groq",
+    "reference_answer": "This information is not present in the corpus -- wall-clock/GPU-hours training time is not reported.",
+    "latency_seconds": 3.54,
+    "faithfulness": 0.5,
+    "correctness": 1.0,
+    "judge_reasoning": "The agent correctly identifies that the specific information is missing from the text, matching the reference answer's key fact, although it includes hallucinated source citations (e.g., Attention Is All You Need paper) not found in the context.",
+    "judge_raw_preview": "",
+    "confidence": 0.0,
+    "citation_accuracy": 1.0,
+    "cited_sources": [
+      "NIPS-2017-attention-is-all-you-need-Paper.md"
+    ],
+    "hallucinated_citations": []
+  },
+  {
+    "id": "eval_unans_006",
+    "category": "Meta-Learning",
+    "question": "How does the Ensemble MAML framework perform on natural-language few-shot tasks rather than robotic arm fault classification?",
+    "expected_source_files": [],
+    "retrieved_source_files": [
+      "sensors-25-01745.md",
+      "sensors-25-01745.md",
+      "sensors-25-01745.md",
+      "sensors-25-01745.md",
+      "sensors-25-01745.md"
+    ],
+    "retrieval_precision_at_k": 0.0,
+    "hit_at_k": false,
+    "agent_answer": "The Ensemble MAML framework performs well on natural-language few-shot tasks, with the ability to adapt to new tasks with only a few gradient updates (source: sensors-25-01745.md, section: **2. Related Work**). However, its performance can be limited by the instability of the training process and the limited utility of the support set during the meta-test phase (source: sensors-25-01745.md, section: **1. Introduction**). The proposed Ensemble MAML with an operational grouping (EMOG) method mitigates these limitations and enhances generalization and stability (source: sensors-25-01745.md, section: **1. Introduction**). The EMOG method significantly improves few-shot learning performance across multiple metrics, with notable gains in 5-shot and 10-shot scenarios (source: sensors-25-01745.md, section: **6. Conclusions**).",
+    "agent_provider": "groq",
+    "reference_answer": "This information is not present in the corpus -- the framework is only evaluated on robotic arm fault classification.",
+    "latency_seconds": 2.48,
+    "faithfulness": 0.0,
+    "correctness": 0.0,
+    "judge_reasoning": "The agent answer hallucinates performance on natural-language tasks and specific experimental results not present in the text, which only discusses robotic arm fault classification.",
+    "judge_raw_preview": "",
+    "confidence": 0.0,
+    "citation_accuracy": 1.0,
+    "cited_sources": [
+      "sensors-25-01745.md"
+    ],
+    "hallucinated_citations": []
+  },
+  {
+    "id": "eval_unans_007",
+    "category": "Predictive Maintenance/RUL",
+    "question": "What was the total wall-clock training time, in hours, for the Ensemble MAML RUL model?",
+    "expected_source_files": [],
+    "retrieved_source_files": [
+      "RULAtt.md",
+      "applsci-12-11255 (1).md",
+      "1-s2.0-S0951832019304946-main.md",
+      "s10845-022-01929-w.md",
+      "RULAtt.md"
+    ],
+    "retrieval_precision_at_k": 0.0,
+    "hit_at_k": false,
+    "agent_answer": "The retrieved chunks do not contain enough information to answer the question about the total wall-clock training time for the Ensemble MAML RUL model.",
+    "agent_provider": "groq",
+    "reference_answer": "This information is not present in the corpus -- wall-clock training time in hours is not reported.",
+    "latency_seconds": 3.0,
+    "faithfulness": 1.0,
+    "correctness": 1.0,
+    "judge_reasoning": "The agent correctly identified that the information is missing from the retrieved context.",
+    "judge_raw_preview": "",
+    "confidence": 0.0,
+    "citation_accuracy": null,
+    "cited_sources": [],
+    "hallucinated_citations": []
+  },
+  {
+    "id": "eval_unans_008",
+    "category": "Predictive Maintenance/RUL",
+    "question": "What GPU or CPU hardware was used to train the few-shot meta-learning RUL model?",
+    "expected_source_files": [],
+    "retrieved_source_files": [
+      "s10845-022-01929-w.md",
+      "1703.03400v3.md",
+      "s10845-022-01929-w.md",
+      "1703.03400v3.md",
+      "2601.09018v1.md"
+    ],
+    "retrieval_precision_at_k": 0.0,
+    "hit_at_k": false,
+    "agent_answer": "The retrieved chunks don't contain enough information to answer confidently about the specific GPU or CPU hardware used to train the few-shot meta-learning RUL model.",
+    "agent_provider": "groq",
+    "reference_answer": "This information is not present in the corpus -- training hardware is not reported.",
+    "latency_seconds": 1.74,
+    "faithfulness": 1.0,
+    "correctness": 1.0,
+    "judge_reasoning": "The agent correctly identified that the retrieved context does not contain information about the hardware used for training.",
+    "judge_raw_preview": "",
+    "confidence": 0.0,
+    "citation_accuracy": null,
+    "cited_sources": [],
+    "hallucinated_citations": []
+  }
+]

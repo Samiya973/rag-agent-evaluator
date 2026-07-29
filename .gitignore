@@ -1,8 +1,23 @@
-venv/
+# Secrets -- never commit these
 .env
-data/papers/
-data/processed/
+.streamlit/secrets.toml
+
+# Python environment
+venv/
 __pycache__/
 *.pyc
-.vscode/
+.pytest_cache/
+
+# The paper corpus itself -- excluded for confidentiality (DRDO internal
+# report) and copyright (journal-published papers). eval_set.json references
+# filenames only, not content, so the eval harness and app work without this
+# folder being in the repo -- it just needs to exist locally.
+data/
+
+# Local disk cache -- machine-specific, regenerates on first run via
+# prewarm_cache.py. Not portable/meaningful to commit.
+.cache/
+
+# OS/editor noise
 .DS_Store
+.vscode/

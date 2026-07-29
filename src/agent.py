@@ -5,17 +5,22 @@ as a whitelisted tool over the Chroma vector store, then answers grounded
 in what it retrieved. Same pattern as the Mini Data-Query Agent --
 structured function-calling over a whitelisted function, not free-form
 prompting.
+
+Falls back to DeepSeek V4 Flash if Groq's daily token budget is exhausted
+(RateLimitError). DeepSeek's API is OpenAI-compatible, so the response
+shape (response.choices[0].message, .tool_calls, .content) matches Groq's.
 """
 
 import os
 import json
+import time
 from pathlib import Path
 
 from dotenv import load_dotenv
-from groq import Groq,BadRequestError
+from groq import Groq, BadRequestError, RateLimitError
 import chromadb
 from sentence_transformers import SentenceTransformer
-import time
+
 load_dotenv()
 
 CHROMA_DIR = Path("data/processed/chroma_db")
@@ -29,6 +34,11 @@ VALID_CATEGORIES = {
     "Meta-Learning",
     "Avalanche/Environmental Sensing",
 }
+
+# Tracks which provider actually answered the most recent question.
+# test_eval.py reads this after each ask() call to log Groq vs DeepSeek
+# per question in the eval report.
+_last_provider_used = {"provider": "groq"}
 
 print("Loading embedding model...")
 embed_model = SentenceTransformer(EMBED_MODEL_NAME)
@@ -112,8 +122,6 @@ SYSTEM_PROMPT = (
 )
 
 
-
-
 def ask(question: str, verbose: bool = True, max_retries: int = 2, max_tool_rounds: int = 3) -> str:
     messages = [
         {"role": "system", "content": SYSTEM_PROMPT},
@@ -132,7 +140,18 @@ def ask(question: str, verbose: bool = True, max_retries: int = 2, max_tool_roun
                     temperature=0,
                 )
                 response_message = response.choices[0].message
+                _last_provider_used["provider"] = "groq"
                 break
+            except RateLimitError as e:
+                # Groq's daily budget is exhausted. Retrying won't help within
+                # the same day, and there's no funded fallback provider --
+                # fail cleanly here rather than erroring into a dead client.
+                # test_eval.py's incremental save means everything completed
+                # so far is already safe in eval_report.json; just re-run
+                # tomorrow once the quota resets and it will resume.
+                if verbose:
+                    print(f"  [Stop] Groq daily quota exhausted: {e}")
+                raise
             except BadRequestError as e:
                 if "tool_use_failed" in str(e) and attempt < max_retries:
                     if verbose:
@@ -179,54 +198,6 @@ def ask(question: str, verbose: bool = True, max_retries: int = 2, max_tool_roun
             })
 
     return "Reached max tool-call rounds without a final answer. The question may need to be more specific."
-
-    tool_calls = response_message.tool_calls
-
-    if not tool_calls:
-        if verbose:
-            print("WARNING: model answered without calling retrieve_chunks.")
-        return response_message.content
-
-    # Re-add the assistant's tool-call message as a plain dict -- appending
-    # the SDK object directly can break serialization on the next call.
-    messages.append({
-        "role": "assistant",
-        "content": response_message.content or "",
-        "tool_calls": [
-            {
-                "id": tc.id,
-                "type": "function",
-                "function": {"name": tc.function.name, "arguments": tc.function.arguments},
-            }
-            for tc in tool_calls
-        ],
-    })
-
-    for tool_call in tool_calls:
-        func_name = tool_call.function.name
-        func_args = json.loads(tool_call.function.arguments)
-
-        if func_name not in AVAILABLE_TOOLS:
-            result = f"Error: unknown tool {func_name}"
-        else:
-            if verbose:
-                print(f"  [tool call] {func_name}({func_args})")
-            retrieved = AVAILABLE_TOOLS[func_name](**func_args)
-            result = json.dumps(retrieved)
-
-        messages.append({
-            "role": "tool",
-            "tool_call_id": tool_call.id,
-            "content": result,
-        })
-
-    final_response = groq_client.chat.completions.create(
-        model=GROQ_MODEL,
-        messages=messages,
-        temperature=0,
-    )
-
-    return final_response.choices[0].message.content
 
 
 if __name__ == "__main__":

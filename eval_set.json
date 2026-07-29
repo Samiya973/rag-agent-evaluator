@@ -388,5 +388,70 @@
       "RULAtt.md"
     ],
     "verified": true
+  },
+
+  {
+    "id": "eval_unans_001",
+    "category": "Avalanche/Environmental Sensing",
+    "question": "What is the estimated per-image inference latency of the avalanche detection model on embedded/edge hardware?",
+    "expected_source_files": [],
+    "reference_answer": "This information is not present in the corpus -- inference latency on edge hardware is not reported.",
+    "is_unanswerable": true
+  },
+  {
+    "id": "eval_unans_002",
+    "category": "Avalanche/Environmental Sensing",
+    "question": "What was the estimated field deployment cost of the FSVM avalanche detection system?",
+    "expected_source_files": [],
+    "reference_answer": "This information is not present in the corpus -- deployment cost is not reported.",
+    "is_unanswerable": true
+  },
+  {
+    "id": "eval_unans_003",
+    "category": "EEG Emotion Recognition",
+    "question": "How did the DEAP-based emotion model perform on a non-European participant cohort?",
+    "expected_source_files": [],
+    "reference_answer": "This information is not present in the corpus -- no cross-cultural cohort is discussed.",
+    "is_unanswerable": true
+  },
+  {
+    "id": "eval_unans_004",
+    "category": "EEG Emotion Recognition",
+    "question": "How many citations has the MVGT-BiLSTM paper received since publication?",
+    "expected_source_files": [],
+    "reference_answer": "This information is not present in the corpus -- citation counts are not self-reported in a paper.",
+    "is_unanswerable": true
+  },
+  {
+    "id": "eval_unans_005",
+    "category": "Meta-Learning",
+    "question": "What was the GPU-hours training time for the original MAML paper's Omniglot experiment?",
+    "expected_source_files": [],
+    "reference_answer": "This information is not present in the corpus -- wall-clock/GPU-hours training time is not reported.",
+    "is_unanswerable": true
+  },
+  {
+    "id": "eval_unans_006",
+    "category": "Meta-Learning",
+    "question": "How does the Ensemble MAML framework perform on natural-language few-shot tasks rather than robotic arm fault classification?",
+    "expected_source_files": [],
+    "reference_answer": "This information is not present in the corpus -- the framework is only evaluated on robotic arm fault classification.",
+    "is_unanswerable": true
+  },
+  {
+    "id": "eval_unans_007",
+    "category": "Predictive Maintenance/RUL",
+    "question": "What was the total wall-clock training time, in hours, for the Ensemble MAML RUL model?",
+    "expected_source_files": [],
+    "reference_answer": "This information is not present in the corpus -- wall-clock training time in hours is not reported.",
+    "is_unanswerable": true
+  },
+  {
+    "id": "eval_unans_008",
+    "category": "Predictive Maintenance/RUL",
+    "question": "What GPU or CPU hardware was used to train the few-shot meta-learning RUL model?",
+    "expected_source_files": [],
+    "reference_answer": "This information is not present in the corpus -- training hardware is not reported.",
+    "is_unanswerable": true
   }
 ]
