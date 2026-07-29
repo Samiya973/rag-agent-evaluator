@@ -28,14 +28,19 @@ load_dotenv(override=True)
 # dashboard are also exposed as os.environ vars automatically, but this
 # has been reported as inconsistent in practice. Explicitly bridge
 # st.secrets -> os.environ here, BEFORE importing src.agent (which reads
-# os.environ["GROQ_API_KEY"] at import time to build its client) -- this
-# is the same category of bug (env var not where the code expects it)
-# that caused real problems earlier in this project, so worth guarding
-# against rather than assuming it "should just work."
-if hasattr(st, "secrets"):
-    for key in ("GROQ_API_KEY", "GEMINI_API_KEY", "DEEPSEEK_API_KEY"):
-        if key not in os.environ and key in st.secrets:
-            os.environ[key] = st.secrets[key]
+# os.environ["GROQ_API_KEY"] at import time to build its client).
+#
+# Wrapped in try/except: st.secrets throws StreamlitSecretNotFoundError
+# if NO secrets store exists at all (not just "key missing") -- this
+# happens locally, where secrets are meant to come from .env instead,
+# and shouldn't crash the whole app on import either way.
+try:
+    if hasattr(st, "secrets"):
+        for key in ("GROQ_API_KEY", "GEMINI_API_KEY", "DEEPSEEK_API_KEY"):
+            if key not in os.environ and key in st.secrets:
+                os.environ[key] = st.secrets[key]
+except Exception:
+    pass  # no secrets store configured -- fall through to .env / already-set env vars
 
 from src.agent import ask, retrieve_chunks, embed_model, groq_client, GROQ_MODEL
 from src.confidence import rate_confidence
