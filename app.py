@@ -24,6 +24,19 @@ from dotenv import load_dotenv
 
 load_dotenv(override=True)
 
+# Defensive: Streamlit Community Cloud's docs say secrets set in the
+# dashboard are also exposed as os.environ vars automatically, but this
+# has been reported as inconsistent in practice. Explicitly bridge
+# st.secrets -> os.environ here, BEFORE importing src.agent (which reads
+# os.environ["GROQ_API_KEY"] at import time to build its client) -- this
+# is the same category of bug (env var not where the code expects it)
+# that caused real problems earlier in this project, so worth guarding
+# against rather than assuming it "should just work."
+if hasattr(st, "secrets"):
+    for key in ("GROQ_API_KEY", "GEMINI_API_KEY", "DEEPSEEK_API_KEY"):
+        if key not in os.environ and key in st.secrets:
+            os.environ[key] = st.secrets[key]
+
 from src.agent import ask, retrieve_chunks, embed_model, groq_client, GROQ_MODEL
 from src.confidence import rate_confidence
 from src.cache import cached_call, get_cached
