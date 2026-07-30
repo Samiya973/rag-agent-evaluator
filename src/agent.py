@@ -2,13 +2,11 @@
 agent.py
 Tool-calling RAG agent: the LLM (Groq) decides when to call retrieve_chunks
 as a whitelisted tool over the Chroma vector store, then answers grounded
-in what it retrieved. Same pattern as the Mini Data-Query Agent --
-structured function-calling over a whitelisted function, not free-form
-prompting.
+in what it retrieved.
 
-Falls back to DeepSeek V4 Flash if Groq's daily token budget is exhausted
-(RateLimitError). DeepSeek's API is OpenAI-compatible, so the response
-shape (response.choices[0].message, .tool_calls, .content) matches Groq's.
+Chroma connection is lazy/optional: if the vector DB isn't available
+(e.g. missing on a fresh deployment), retrieve_chunks returns an empty
+list instead of crashing the whole app on import.
 """
 
 import os
@@ -35,23 +33,33 @@ VALID_CATEGORIES = {
     "Avalanche/Environmental Sensing",
 }
 
-# Tracks which provider actually answered the most recent question.
-# test_eval.py reads this after each ask() call to log Groq vs DeepSeek
-# per question in the eval report.
+# Tracks which provider answered the most recent question (used by
+# test_eval.py's report). Always "groq" now -- the DeepSeek fallback was
+# built then removed (see DEBUGGING_LOG.md, episode 4).
 _last_provider_used = {"provider": "groq"}
 
 print("Loading embedding model...")
 embed_model = SentenceTransformer(EMBED_MODEL_NAME)
 
 print("Connecting to Chroma...")
-chroma_client = chromadb.PersistentClient(path=str(CHROMA_DIR))
-collection = chroma_client.get_collection(name=COLLECTION_NAME)
+CHROMA_AVAILABLE = True
+try:
+    chroma_client = chromadb.PersistentClient(path=str(CHROMA_DIR))
+    collection = chroma_client.get_collection(name=COLLECTION_NAME)
+except Exception as e:
+    print(f"Chroma unavailable ({type(e).__name__}: {e}) -- live retrieval disabled.")
+    CHROMA_AVAILABLE = False
+    collection = None
 
 groq_client = Groq(api_key=os.environ["GROQ_API_KEY"])
 
 
 def retrieve_chunks(query: str, n_results: int = 5, category: str | None = None) -> list[dict]:
-    """Embed `query` and search Chroma for the most similar chunks."""
+    """Embed `query` and search Chroma for the most similar chunks.
+    Returns an empty list if Chroma isn't available rather than raising."""
+    if not CHROMA_AVAILABLE:
+        return []
+
     query_embedding = embed_model.encode([query], convert_to_numpy=True)
     where_filter = {"category": category} if category else None
 
@@ -143,12 +151,6 @@ def ask(question: str, verbose: bool = True, max_retries: int = 2, max_tool_roun
                 _last_provider_used["provider"] = "groq"
                 break
             except RateLimitError as e:
-                # Groq's daily budget is exhausted. Retrying won't help within
-                # the same day, and there's no funded fallback provider --
-                # fail cleanly here rather than erroring into a dead client.
-                # test_eval.py's incremental save means everything completed
-                # so far is already safe in eval_report.json; just re-run
-                # tomorrow once the quota resets and it will resume.
                 if verbose:
                     print(f"  [Stop] Groq daily quota exhausted: {e}")
                 raise
@@ -163,7 +165,6 @@ def ask(question: str, verbose: bool = True, max_retries: int = 2, max_tool_roun
         tool_calls = response_message.tool_calls
 
         if not tool_calls:
-            # Model is done calling tools and has given a final answer
             return response_message.content
 
         messages.append({

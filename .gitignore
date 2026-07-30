@@ -8,14 +8,18 @@ __pycache__/
 *.pyc
 .pytest_cache/
 
-# The paper corpus itself -- excluded for confidentiality (DRDO internal
-# report) and copyright (journal-published papers). eval_set.json references
-# filenames only, not content, so the eval harness and app work without this
-# folder being in the repo -- it just needs to exist locally.
-data/
+# Raw papers excluded -- not needed to run the app, the processed
+# vector database below is what the app actually uses.
+data/papers/
 
-# Local disk cache -- machine-specific, regenerates on first run via
-# prewarm_cache.py. Not portable/meaningful to commit.
+# Processed vector database IS committed (needed for the deployed app's
+# retrieval to work) -- everything else under data/ stays ignored.
+data/*
+!data/processed/
+!data/processed/chroma_db/
+!data/processed/chroma_db/**
+
+# Local disk cache -- machine-specific, regenerates via prewarm_cache.py
 .cache/
 
 # OS/editor noise
