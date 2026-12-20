@@ -18,13 +18,13 @@ from dotenv import load_dotenv
 from groq import Groq, BadRequestError, RateLimitError
 import chromadb
 from sentence_transformers import SentenceTransformer
-
+from src.config import GROQ_MODEL
 load_dotenv()
 
 CHROMA_DIR = Path("data/processed/chroma_db")
 COLLECTION_NAME = "papers"
 EMBED_MODEL_NAME = "all-MiniLM-L6-v2"
-GROQ_MODEL = "llama-3.3-70b-versatile"
+
 
 VALID_CATEGORIES = {
     "Predictive Maintenance/RUL",
@@ -125,6 +125,8 @@ SYSTEM_PROMPT = (
     "from your own knowledge. Always call retrieve_chunks at least once "
     "before answering. When you answer, cite the source paper and section "
     "for every claim, like this: (source: <filename>, section: <section>). "
+    "Use exactly that format with round brackets and no other bracket style. "
+    "Write plain text without markdown formatting such as ** or #. "
     "If the retrieved chunks don't contain enough information to answer "
     "confidently, say so explicitly instead of guessing."
 )
@@ -165,7 +167,7 @@ def ask(question: str, verbose: bool = True, max_retries: int = 2, max_tool_roun
         tool_calls = response_message.tool_calls
 
         if not tool_calls:
-            return response_message.content
+                    return response_message.content or "The model returned an empty answer. Please try again."
 
         messages.append({
             "role": "assistant",

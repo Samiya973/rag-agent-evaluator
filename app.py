@@ -45,7 +45,11 @@ except Exception:
 from src.agent import ask, retrieve_chunks, embed_model, groq_client, GROQ_MODEL
 from src.confidence import rate_confidence
 from src.cache import cached_call, get_cached
+import traceback
 
+from groq import NotFoundError, RateLimitError
+
+from src.config import DEMO_CACHE_MODEL
 # ---------- Page Config ----------
 st.set_page_config(
     page_title="RAG Agent Evaluator",
@@ -62,7 +66,11 @@ SUGGESTED_QUESTIONS = [
     "What is the classification accuracy for low/high arousal in the EEG study?",
     "How many fewshot image classification benchmarks does the MAML approach lead to state-of-the-art performance on?",
 ]
-
+MODEL_NOTE = (
+    "The evaluation results and findings were measured with Llama 3.3 70B, which Groq "
+    "retired on 16 Aug 2026. New questions typed into the live demo use gpt-oss-120b. "
+    "Re-running the evaluation on the new model is future work."
+)
 # ---------- Custom CSS ----------
 st.markdown("""
 <style>
@@ -129,16 +137,30 @@ def load_report():
         return pd.DataFrame(json.load(f))
 
 
+def _model_for(question: str) -> str:
+    """Suggested questions are answered from the bundled demo cache, which holds
+    answers from the model used in the original evaluation. Everything else goes
+    to the live model."""
+    if question in SUGGESTED_QUESTIONS and get_cached("groq", DEMO_CACHE_MODEL, question) is not None:
+        return DEMO_CACHE_MODEL
+    return GROQ_MODEL
+
+
+def answered_by(question: str) -> str:
+    if _model_for(question) == DEMO_CACHE_MODEL:
+        return "Llama 3.3 70B (saved answer from the original evaluation run)"
+    return f"{GROQ_MODEL} (live)"
+
+
 def cached_ask(question: str):
-    """Returns (answer, was_cache_hit) -- the real cache status, not a guess."""
-    result, was_cached = cached_call("groq", "llama-3.3-70b-versatile", question, lambda: ask(question, verbose=False))
-    return result, was_cached
+    """Returns (answer, was_cache_hit): the real cache status, not a guess."""
+    return cached_call("groq", _model_for(question), question, lambda: ask(question, verbose=False))
 
 
 def cached_confidence(question: str, context: str, answer: str):
     result, _ = cached_call(
-        "groq-confidence", "llama-3.3-70b-versatile", f"{question}||{answer}",
-        lambda: rate_confidence(question, context, answer)
+        "groq-confidence", _model_for(question), f"{question}||{answer}",
+        lambda: rate_confidence(question, context, answer),
     )
     return result
 
@@ -146,21 +168,16 @@ def cached_confidence(question: str, context: str, answer: str):
 def safe_ask_flow(question: str):
     """Returns (answer, chunks, confidence, was_cached, error_message).
 
-    Enforces a per-session cap on LIVE (non-cached) queries -- once this
-    demo is public, anyone can type unlimited unique questions and burn
-    the shared Groq/Gemini daily quota before a real recruiter ever visits.
-    Cached questions (suggested questions, or repeats) don't count against
-    the cap since they cost nothing.
-
-    IMPORTANT: checks whether this question is ALREADY cached before
-    deciding whether to call the API at all -- checking after the call
-    would defeat the purpose, since the quota is spent either way by then."""
+    Enforces a per-session cap on live (non-cached) queries, so one visitor
+    cannot burn the shared daily quota. Cached questions cost nothing and do
+    not count against the cap. The cache is checked BEFORE calling the API,
+    because checking afterwards would spend the quota either way."""
     MAX_LIVE_QUERIES_PER_SESSION = 5
 
     if "live_query_count" not in st.session_state:
         st.session_state.live_query_count = 0
 
-    already_cached = get_cached("groq", "llama-3.3-70b-versatile", question) is not None
+    already_cached = get_cached("groq", _model_for(question), question) is not None
 
     if not already_cached and st.session_state.live_query_count >= MAX_LIVE_QUERIES_PER_SESSION:
         return None, None, None, None, (
@@ -179,11 +196,23 @@ def safe_ask_flow(question: str):
         context = "\n\n".join(c["text"] for c in chunks)
         confidence = cached_confidence(question, context, answer)
         return answer, chunks, confidence, was_cached, None
-    except Exception as e:
+    except RateLimitError:
         return None, None, None, None, (
-            "This demo is temporarily at capacity (API rate limit reached). "
-            "Try one of the suggested questions above, which are cached, "
-            f"or try again shortly. (Technical detail: {type(e).__name__})"
+            "The shared API quota is used up for now. Try one of the suggested "
+            "questions above, which are saved and need no API, or try again later."
+        )
+    except NotFoundError:
+        traceback.print_exc()
+        return None, None, None, None, (
+            "The configured language model is not available. This is a problem "
+            "with the demo, not a rate limit. Suggested questions still work. "
+            "(Technical detail: NotFoundError)"
+        )
+    except Exception as e:
+        traceback.print_exc()
+        return None, None, None, None, (
+            f"Something went wrong while answering ({type(e).__name__}). "
+            "Try a suggested question, or try again shortly."
         )
 
 
@@ -279,7 +308,7 @@ def ask_about_pdf(question, top_chunks):
         messages=[{"role": "user", "content": prompt}],
         temperature=0,
     )
-    return response.choices[0].message.content
+    return response.choices[0].message.content or "The model returned an empty answer. Please try again."
 
 
 # ---------- Sidebar ----------
@@ -293,7 +322,7 @@ with st.sidebar:
     st.divider()
     st.markdown("#### Pipeline")
     st.markdown("""
-    - **Agent:** Groq (Llama 3.3 70B)
+    - **Agent:** Groq gpt-oss-120b (evaluation measured with Llama 3.3 70B)
     - **Judge:** Gemini (independent)
     - **Embeddings:** MiniLM + ChromaDB
     - **Confidence:** Self-rated + measured
@@ -373,7 +402,7 @@ with tab_ask:
                 if error:
                     st.markdown(f"""
                     <div class="error-box">
-                        <strong>⚠️ Demo at Capacity</strong><br>
+                        <strong>⚠️ Could not answer this question</strong><br>
                         {html.escape(error)}
                     </div>
                     """, unsafe_allow_html=True)
@@ -384,6 +413,7 @@ with tab_ask:
                     # Without escaping, the browser renders those as real tags, and an
                     # unclosed one can visually scramble everything rendered after it.
                     st.markdown("### Answer")
+                    st.caption(f"Answered by: {answered_by(question)}")
                     st.markdown(f"""
                     <div class="answer-box">
                         {html.escape(answer)}
@@ -505,7 +535,7 @@ with tab_ask:
 with tab_eval:
     st.subheader("📊 Evaluation Results")
     st.caption("Performance metrics computed over the full evaluation suite.")
-
+    st.info(MODEL_NOTE)
     df = load_report()
 
     if df is None:
@@ -619,7 +649,7 @@ with tab_eval:
 with tab_findings:
     st.subheader("🔬 Key Findings")
     st.caption("Five specific, evidence-backed findings from building and stress-testing this pipeline.")
-
+    st.info(MODEL_NOTE)
     findings_data = [
         {
             "num": 1,

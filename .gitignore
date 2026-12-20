@@ -25,3 +25,7 @@ data/*
 # OS/editor noise
 .DS_Store
 .vscode/
+# Source paper texts (not redistributed) and derived files
+data/processed/*.md
+data/processed/chunks.json
+data/processed/manifest.csv

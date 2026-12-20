@@ -1,26 +1,25 @@
 """
 src/confidence.py
 
-Self-rated confidence, as a separate lightweight call -- NOT baked into
-agent.py's main tool-calling loop, deliberately, so it can be tested and
-debugged in isolation without risking the already-working agent pipeline.
+Self-rated confidence, as a separate lightweight call, kept out of agent.py's
+tool-calling loop so it can be tested in isolation.
 
-Design: the agent (same Groq model) rates its own answer against the
-context it retrieved. This is still "self-rated," not judge-derived --
-Gemini (the judge) is never involved here, so there's no circular
-dependency on faithfulness/correctness scores.
+The model rates its own answer against the retrieved context. Gemini (the
+judge) is never involved, so there is no circular dependency on the
+faithfulness and correctness scores.
 
-Known limitation to be upfront about (and worth stating in your README):
-LLM self-rated confidence is generally NOT well-calibrated -- models tend
-to be overconfident. That's not a bug in this function, it's a documented
-property of LLMs. Phase 3 will check exactly how uncalibrated this one is
-by comparing these scores against the judge's actual faithfulness scores.
+Known limitation, stated in the README: LLM self-rated confidence is generally
+not well calibrated. This function is not buggy, that is a property of LLMs.
 """
 
 import os
+import re
+
 from groq import Groq
 
-CONFIDENCE_MODEL = "llama-3.3-70b-versatile"  # same model as the agent
+from src.config import GROQ_MODEL
+
+CONFIDENCE_MODEL = GROQ_MODEL  # same model as the agent
 
 _groq_client = None
 
@@ -55,7 +54,7 @@ no explanation, no JSON. Just the number.
 
 
 def rate_confidence(question: str, context: str, answer: str) -> float | None:
-    """Returns a float 0.0-1.0, or None if the call/parse failed."""
+    """Returns a float 0.0-1.0, or None if the call or parse failed."""
     client = _get_client()
     prompt = CONFIDENCE_PROMPT.format(question=question, context=context, answer=answer)
 
@@ -64,11 +63,15 @@ def rate_confidence(question: str, context: str, answer: str) -> float | None:
             model=CONFIDENCE_MODEL,
             messages=[{"role": "user", "content": prompt}],
             temperature=0,
-            max_tokens=10,
+            # Reasoning models spend part of this budget on thinking tokens
+            # before they write the number. 10 left no room for the answer.
+            max_tokens=400,
         )
-        raw = response.choices[0].message.content.strip()
-        value = float(raw)
-        return max(0.0, min(1.0, value))  # clamp defensively
+        raw = (response.choices[0].message.content or "").strip()
+        match = re.search(r"\d+(?:\.\d+)?", raw)
+        if match is None:
+            raise ValueError(f"no number in reply: {raw[:60]!r}")
+        return max(0.0, min(1.0, float(match.group())))  # clamp defensively
     except Exception as e:
         print(f"  [Confidence] FAILED: {type(e).__name__}: {str(e)[:120]}")
         return None
