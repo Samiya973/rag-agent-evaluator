@@ -1,0 +1,6 @@
+{
+  "provider": "groq",
+  "model": "llama-3.3-70b-versatile",
+  "prompt": "What is the F1 score of the FSVM model with YCbCr colour space?",
+  "response": "The F1 score of the FSVM model with YCbCr colour space is 0.80 (source: 1)Avalanche debris detection DGRE.md, section: **_4.1.2. YCbCr colour space_**)."
+}

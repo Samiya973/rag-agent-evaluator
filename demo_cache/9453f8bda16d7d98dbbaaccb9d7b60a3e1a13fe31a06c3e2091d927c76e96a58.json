@@ -1,0 +1,6 @@
+{
+  "provider": "groq-confidence",
+  "model": "llama-3.3-70b-versatile",
+  "prompt": "What is the classification accuracy for low/high arousal in the EEG study?||The classification accuracy for low/high arousal in the EEG study is 85.65% (source: Emotion_Recognition_based_on_EEG_using_LSTM_Recurr (2).md, section: V. RESULTS).",
+  "response": 0.5
+}

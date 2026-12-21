@@ -1,0 +1,6 @@
+{
+  "provider": "groq-confidence",
+  "model": "llama-3.3-70b-versatile",
+  "prompt": "How many fewshot image classification benchmarks does the MAML approach lead to state-of-the-art performance on?||The MAML approach leads to state-of-the-art performance on two few-shot image classification benchmarks (source: 1703.03400v3.md, section: **Abstract**). However, the exact number of benchmarks is not specified in the retrieved chunks. To answer this question confidently, more information is needed.",
+  "response": 0.0
+}
